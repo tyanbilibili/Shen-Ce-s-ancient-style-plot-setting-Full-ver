@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一人之档案 ·《沈策古风剧情设定完整版》赏析</title>
+<style>
+:root{
+  --paper:#f5f0e6; --paper2:#efe8db; --ink:#241f19; --ink2:#4a4038;
+  --ink3:#7a6d5d; --red:#8c2f22; --gold:#a8813f; --line:#d6cab3;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,"STSong",serif;
+  --kai:"Kaiti SC","STKaiti",KaiTi,STKaiti,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+  font-size:17px;line-height:2;letter-spacing:.02em;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(168,129,63,.055), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(140,47,34,.045), transparent 46%);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 34px 120px}
+
+/* ---------- 封面 ---------- */
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:80px 0 60px;border-bottom:1px solid var(--line)}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:66px;height:66px;
+  border:2px solid var(--red);color:var(--red);border-radius:4px;font-family:var(--kai);
+  font-size:15px;line-height:1.15;letter-spacing:.06em;text-align:center;
+  background:rgba(140,47,34,.05);transform:rotate(-2deg);margin-bottom:38px}
+h1.title{font-family:var(--kai);font-weight:400;font-size:clamp(46px,7.2vw,86px);
+  line-height:1.18;margin:0 0 6px;letter-spacing:.1em;color:var(--ink)}
+.subtitle{font-family:var(--kai);font-size:clamp(17px,2.2vw,24px);color:var(--ink2);
+  letter-spacing:.14em;margin:0 0 30px}
+.rule{width:100%;height:1px;background:linear-gradient(90deg,var(--red),var(--line) 22%,var(--line) 78%,transparent);margin:26px 0}
+.meta{display:flex;flex-wrap:wrap;gap:0;margin-top:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta div{flex:1 1 160px;padding:16px 18px 14px;border-right:1px solid var(--line)}
+.meta div:last-child{border-right:none}
+.meta b{display:block;font-family:var(--kai);font-size:30px;color:var(--red);letter-spacing:.02em;line-height:1.2}
+.meta span{display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink3);letter-spacing:.16em}
+
+/* ---------- 导航 ---------- */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.93);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -34px 0;padding:0 34px}
+nav.toc ol{display:flex;gap:22px;list-style:none;margin:0;padding:13px 0;overflow-x:auto;
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.08em;scrollbar-width:none}
+nav.toc ol::-webkit-scrollbar{display:none}
+nav.toc a{color:var(--ink3);text-decoration:none;white-space:nowrap;transition:color .2s}
+nav.toc a:hover{color:var(--red)}
+
+/* ---------- 章节 ---------- */
+section{padding:74px 0 10px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.kicker{font-family:var(--sans);font-size:11.5px;letter-spacing:.34em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:14px}
+h2{font-family:var(--kai);font-weight:400;font-size:clamp(28px,3.6vw,40px);
+  margin:0 0 8px;letter-spacing:.07em;line-height:1.35}
+h2 .no{font-size:.52em;color:var(--red);letter-spacing:.2em;display:block;margin-bottom:8px}
+.lede{font-size:19px;line-height:2.05;color:var(--ink2);margin:20px 0 28px;max-width:74ch}
+h3{font-family:var(--kai);font-weight:400;font-size:22px;margin:44px 0 12px;
+  letter-spacing:.06em;color:var(--ink);padding-left:14px;border-left:3px solid var(--red)}
+p{margin:0 0 20px;text-indent:2em;max-width:74ch;text-align:justify;text-justify:inter-ideograph}
+p.noind{text-indent:0}
+strong{font-weight:600;color:var(--red);letter-spacing:.03em}
+em{font-style:normal;border-bottom:1px solid var(--gold);padding-bottom:1px}
+
+/* ---------- 引文 ---------- */
+blockquote{margin:26px 0;padding:4px 0 4px 26px;border-left:2px solid var(--red);
+  font-family:var(--kai);font-size:19px;line-height:2.1;color:var(--ink2);text-indent:0}
+blockquote p{text-indent:0;margin:0 0 8px;max-width:none}
+blockquote cite{display:block;font-family:var(--sans);font-size:12px;color:var(--ink3);
+  letter-spacing:.14em;font-style:normal;margin-top:10px}
+blockquote.big{font-size:22px;color:var(--ink)}
+
+/* ---------- 图 ---------- */
+figure{margin:38px 0 42px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);
+  border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink3);line-height:1.9;
+  margin-top:12px;letter-spacing:.04em;padding-left:2px}
+figcaption b{color:var(--ink2);font-weight:600}
+
+/* ---------- 动态图表 ---------- */
+.viz{position:relative;width:100%;min-height:120px;border:1px solid var(--line);border-radius:2px;
+  background:linear-gradient(180deg,#f7f2e9,#f3ede1);overflow:hidden;
+  transition:border-color .4s ease}
+.viz.viz-in{border-color:#cbbfa6}
+.viz-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:#b3a692}
+.viz.viz-in .viz-loading{display:none}
+.viz-svg{display:block;width:100%;height:auto}
+.viz.net{max-width:760px;margin-left:auto;margin-right:auto}
+.viz-svg text{user-select:none;-webkit-user-select:none}
+@media(max-width:640px){
+  .aspect-v,.aspect-f,  }
+/* 词云 */
+.cloud-wrap{position:absolute;inset:0}
+.viz.cloud{min-height:0}
+.viz.cloud.aspect-c{height:clamp(300px,62vw,560px)}
+.viz.cloud.aspect-r{height:clamp(280px,58vw,470px)}
+.cloud-canvas{display:block;width:100%;height:100%}
+.cloud-tip{position:absolute;z-index:6;transform:translate(-50%,-130%);pointer-events:none;
+  background:rgba(36,31,25,.92);color:#f5f0e6;border-radius:2px;padding:6px 10px;
+  font-family:var(--sans);font-size:11.5px;line-height:1.6;white-space:nowrap;
+  opacity:0;transition:opacity .18s ease;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.cloud-tip.on{opacity:1}
+.cloud-tip b{display:block;font-family:var(--kai);font-size:14px;font-weight:400;letter-spacing:.06em}
+.cloud-tip span{color:#cbbfa6;letter-spacing:.04em}
+.cloud-tip i{font-style:normal;font-weight:600}
+/* 悬停时轻微上浮，暗示可交互 */
+.viz:hover{box-shadow:0 2px 14px rgba(90,70,40,.06)}
+.viz-hint{display:flex;gap:14px;align-items:center;font-family:var(--sans);font-size:11px;
+  color:#a4967f;letter-spacing:.12em;margin-top:8px;padding-left:2px}
+.viz-hint::before{content:"";width:14px;height:1px;background:#c9bda6;display:inline-block}
+
+/* ---------- 数字卡滚动 ---------- */
+.stats b{font-variant-numeric:tabular-nums;transition:color .3s ease}
+.stats div{transition:background .35s ease}
+.stats div.lit{background:#f7f1e5}
+/* 封面数字 */
+.meta b{font-variant-numeric:tabular-nums}
+/* 阅读进度 */
+.prog{position:fixed;left:0;top:0;height:2px;background:var(--red);width:0;z-index:60;
+  opacity:.75;transition:width .12s linear}
+/* 章节标题逐字浮现由 IO 触发 */
+section.reveal h2{transition:letter-spacing 1.1s cubic-bezier(.22,.61,.36,1)}
+section.reveal h2{letter-spacing:.16em}
+section.reveal.on h2{letter-spacing:.07em}
+
+
+/* ---------- 入场细部 ---------- */
+@media (prefers-reduced-motion: reduce){
+  .viz *{transition:none !important;animation:none !important}
+}
+
+
+/* ---------- 数字卡 ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);margin:34px 0}
+.stats div{background:var(--paper);padding:20px 20px 18px}
+.stats b{display:block;font-family:var(--kai);font-size:31px;color:var(--ink);line-height:1.2}
+.stats b i{font-style:normal;font-size:.5em;color:var(--ink3);margin-left:2px}
+.stats span{display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink3);
+  letter-spacing:.1em;margin-top:6px;line-height:1.7}
+
+/* ---------- 表 ---------- */
+.tbl-wrap{overflow-x:auto;margin:30px 0 34px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13px;min-width:560px}
+thead th{text-align:left;padding:11px 12px 9px;border-bottom:1px solid var(--line);
+  font-weight:600;font-size:11.5px;letter-spacing:.12em;color:var(--ink2);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid rgba(214,202,179,.55);color:var(--ink2);
+  vertical-align:top;line-height:1.75}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.hi{color:var(--red);font-weight:600}
+.bar{display:inline-block;height:7px;background:var(--red);opacity:.72;vertical-align:middle;border-radius:1px}
+
+/* ---------- 提示块 ---------- */
+.note{background:var(--paper2);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:22px 26px;margin:32px 0;font-size:15.5px;line-height:1.95}
+.note p{text-indent:0;margin:0 0 10px;max-width:none}
+.note p:last-child{margin:0}
+.note .h{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
+.warn{border-left-color:var(--red)}
+.warn .h{color:var(--red)}
+
+/* ---------- 双栏对照 ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:30px 0}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+
+/* ---------- 页脚 ---------- */
+footer{padding:60px 0 40px;font-family:var(--sans);font-size:12.5px;color:var(--ink3);
+  line-height:2;letter-spacing:.05em}
+footer .sign{font-family:var(--kai);font-size:17px;color:var(--ink2);letter-spacing:.1em;margin-bottom:14px}
+
+/* ---------- 入场 ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .85s ease,transform .85s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+@media(max-width:640px){
+  body{font-size:16px}
+  .subtitle{letter-spacing:.06em;font-size:16px}
+  .wrap{padding:0 20px 80px}
+  nav.toc{margin:0 -20px;padding:0 20px}
+  blockquote{font-size:17px;padding-left:18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <div class="seal">寒江<br>钓客</div>
+  <h1 class="title">一人之档案</h1>
+  <p class="subtitle">《沈策古风剧情设定完整版》文本赏析</p>
+  <div class="rule"></div>
+  <p class="noind" style="max-width:60ch;color:var(--ink2);font-family:var(--kai);font-size:19px;line-height:2.15;text-indent:0">
+    一个九岁丧家的渡口少年，用二十年把自己活成一把藏在袖里的短匕，再用四十九年学怎么把刀放下。
+    这份文本试图记录的，不是他的故事，而是他<em>逐日</em>活过的九千三百六十天。
+  </p>
+  <div class="meta">
+    <div><b>3,123<span>万字</span></b><span>正文（去空白）</span></div>
+    <div><b>26,910</b><span>逐日条目</span></div>
+    <div><b>75</b><span>年号跨度</span></div>
+    <div><b>10 + 2</b><span>正卷 + 附卷</span></div>
+    <div><b>6.4%</b><span>不重复文本占比</span></div>
+  </div>
+</header>
+
+<nav class="toc">
+  <ol>
+    <li><a href="#s1">一 · 这部书的抱负</a></li>
+    <li><a href="#s2">二 · 字句的质地</a></li>
+    <li><a href="#s3">三 · 结构与体例</a></li>
+    <li><a href="#s4">四 · 两辈子</a></li>
+    <li><a href="#s5">五 · 人与关系</a></li>
+    <li><a href="#s6">六 · 生成的痕迹</a></li>
+    <li><a href="#s7">七 · 结语</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <div class="kicker">第一章 · 抱负</div>
+  <h2><span class="no">壹</span>这部书的抱负</h2>
+
+  <p>它开宗明义，把自己定义成一部<strong>档案</strong>，而不是一部小说。序言只有三百四十余字，却立下三条极硬的规矩：</p>
+
+  <blockquote>
+    <p>一、纪年用永嘉，月皆三十日，为便于编次，非当时实历。</p>
+    <p>二、凡其人自述标〔记〕〔记二〕；旁人所言标〔附〕；考据按断标〔注〕〔按〕〔考〕。</p>
+    <p>三、一事而数说者并存之，不取其合，以其不合处最见真情。</p>
+    <cite>—— 序言·体例</cite>
+  </blockquote>
+
+  <p>第三条是全书最好的一句话，也是全书最大的自我期许。<em>“不取其合”</em>——把互相矛盾的记载并排放着，不作调和，因为矛盾处才露出人的真相。这不是小说家的手艺，而是史学家的自觉：它把自己摆在一个“编纂者”的位置上，声称手里握着的是一批真假夹杂、彼此攻讦的残卷。</p>
+
+  <p>这个姿态一旦立住，后面所有的怪事都有了说法：为什么同一个人有“谢无咎”与“谢澍”两个名字，为什么异闻卷里八条互相打架的江湖传言被一一列出、又一一存疑，为什么关系卷里“同名不同姓”要特意写上一笔。它是在用体例给自己上一道保险：<strong>凡矛盾，皆是史料；凡史料，皆可不合。</strong></p>
+
+  <h3>六百四十三个字，一个人</h3>
+
+  <p>全书真正的文学野心，其实集中在一个极不起眼的地方——卷二“本传”，全卷六百四十三字，占全书万分之二。它分六节：身、性、技、病、癖、言。这是中国史书列传的老格式，作者用得极克制：</p>
+
+  <blockquote class="big">
+    <p>沈策长身，瘦削如竹，肩背笔直。眉骨极高，左眉自中而断——永嘉二十八年入阁之前一夜，自以匕首割之，为的是在镜中认不出自己。</p>
+    <p>眼尾微红，面色苍白，唇色近无。右手虎口有旧裂，缠布。</p>
+    <p>说话声极轻，须近前才听得清。</p>
+    <cite>—— 卷二·本传·身</cite>
+  </blockquote>
+
+  <p>三段白描，没有一句心理活动，却把这个人后半生的全部逻辑交代完了：割眉是为了“在镜中认不出自己”，说话轻是因为要让人“近前”——一个主动抹去自身轮廓的人。往下读“性”：</p>
+
+  <blockquote>
+    <p>寡言。一日之言不过百句，句句留着半句。</p>
+    <p>遇事先退一步；退无可退，则不复退，径直把人从棋盘上拿走。</p>
+    <p>平生最恨二字：结案。凡听人说出此二字，其眼神必变。</p>
+    <p>不记恩，记仇一辈子。</p>
+    <cite>—— 卷二·本传·性</cite>
+  </blockquote>
+
+  <p>“句句留着半句”与“不记恩，记仇一辈子”是同一种性格的两面：<em>不肯欠，也不肯被欠</em>。而“最恨结案”四个字，是全书的题眼——一个把“结案”当作最大侮辱的人，其一生注定要被写成一部永远结不了案的卷宗。</p>
+
+  <p>“言”一节仅列五句台词，最后一句是：</p>
+
+  <blockquote class="big">“我不会走，走了便是我错了。”</blockquote>
+
+  <p>而全书结尾，他恰恰走了——从冰河里爬上来，改名换姓，从此世间无断眉沈。本传里那句誓，与他真实的结局，构成了整部书最深的一道裂缝。这裂缝不是败笔：按序言的规矩，它叫“不取其合”。</p>
+
+  <figure>
+    <div class="viz cloud aspect-c" data-viz="wcc" role="img" aria-label="《沈策古风剧情设定完整版》词云"><div class="viz-loading">图表载入中…</div></div>
+    <figcaption><b>词云（jieba 全量切分，87.7 万行，取前 300 词；悬停可看原始次数）。</b>“有人”“自己”“半日”“夜里”“一碗”“渡口”“一句”“不问”——这些都不是意象，而是<b>句法骨架</b>。真正的意象词（梅、经、粥、铁、风筝）要小得多，且大多集中在后半部。一张词云已经预告了这部书的秘密：它由“句式”构成，而非由“意象”构成。</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div><b>341</b><span>序言字数</span></div>
+    <div><b>643</b><span>本传字数（占全书 0.002%）</span></div>
+    <div><b>6</b><span>本传分节：身性技病癖言</span></div>
+    <div><b>5</b><span>本传所录台词</span></div>
+  </div>
+
+  <p class="noind" style="font-family:var(--sans);font-size:13px;color:var(--ink3)">
+    一个值得注意的比例：塑造主角的全部笔墨（六百三十九字）不到全书篇幅的万分之二。作者显然相信——人物不需要被“描写”，只需要被“定义”，剩下的交给九千三百六十天去消磨。
+  </p>
+</section><section id="s2">
+  <div class="kicker">第二章 · 字句</div>
+  <h2><span class="no">贰</span>字句的质地</h2>
+
+  <p>抛开体量不谈，单看句子，这部书的<strong>上限相当高</strong>。它有三种稳定可辨的笔法。</p>
+
+  <h3>其一：以声写静</h3>
+
+  <p>全书最漂亮的一组句子，都靠一个极轻的声音把场景撑开。它们大多出自〔所见〕一栏——按体例，那是“当日所见”，本该是客观记录，作者却把它写成了诗：</p>
+
+  <blockquote>
+    <p>河上结薄冰，艄公以篙破之，声如碎瓷。</p>
+    <p>雪落在刀鞘上，不化，积成一条白线。</p>
+    <p>渡船靠岸，船头撞在木桩上，一声闷响。</p>
+    <p>城中鼓楼敲了三下，声音散得很慢。</p>
+    <p>檐下滴水，一滴一滴，滴在石上已成窝。</p>
+  </blockquote>
+
+  <p>“声如碎瓷”四字是全书最好的一处比喻：冰是脆的，瓷也是脆的，篙尖一点，整个世界都跟着裂了一下。而“雪落在刀鞘上，不化”紧接一个杀人者的兵器——不写人，只写雪在刀刃上的处理方式，杀气与寒意便一起渗出来。</p>
+
+  <p>还有一句，在后文将反复出现，是全书的结构性隐喻：</p>
+
+  <blockquote class="big">檐下滴水，一滴一滴，滴在石上已成窝。</blockquote>
+
+  <p>少年时他在渡口看见“船靠岸时撞它，撞了三十年，石上一个窝”，批了一句“人也是这样被日子撞出窝来的”。同一意象在四十年后又以“滴水穿石”的面目回来——<strong>时间不是流过他，而是把他凿出一个坑</strong>。这是全书对“编年”这一形式本身给出的最有力的辩护。</p>
+
+  <h3>其二：以减法写人</h3>
+
+  <p>对话写得极省，几乎全是“留半句”的实操示范。最见功力的是〔问答三〕里那一组：</p>
+
+  <blockquote>
+    <p>“你是哪里人？”　“渡口的。”</p>
+    <p>“渡口人多。”</p>
+    <p>“不多，只死剩一个。”</p>
+  </blockquote>
+
+  <p>十三个字，把灭门、幸存、不肯诉苦、也不肯被同情，全交代了。没有任何形容词，全靠“不多”二字往回一收。同类的好句子还有：</p>
+
+  <blockquote>
+    <p>“你还记得沈家渡么？”　“记得。”</p>
+    <p>“记得多少？”　“四十七个人，四十张脸。”</p>
+  </blockquote>
+
+  <p>“四十七个人，四十张脸”——七张脸已经忘了。这不是抒情，是<em>精确的残忍</em>：连哀悼都要按人头点数，点到最后发现数目对不上。这一句的分量，胜过任何“他悲痛欲绝”。</p>
+
+  <h3>其三：以器物写心事</h3>
+
+  <p>〔札〕一栏专记“旁人递来的东西”，写得像一册无人签收的收据：</p>
+
+  <blockquote>
+    <p>有人送来一包药，无署名。药中有三七，是自己常用的那一味。</p>
+    <p>收到一封退回来的信，封上写了“查无此人”四字。</p>
+    <p>有人在纸上写了三行字，塞入门缝：一、不要再查。二、查也无用。三、你已知是谁。</p>
+    <p>医者说：这一身旧伤，二十年后会一齐来找你。其答：二十年后我记得还在。</p>
+  </blockquote>
+
+  <p>最后一句是全书写“命”写得最好的一次：医生说伤会回来找他，他答“二十年后我记得还在”——把一句医嘱听成了一句约期。<strong>他不是不怕死，他是把死当成一件要如约赴会的事。</strong></p>
+
+  <h3>其四：以自道写悔——全书最好的十六句话</h3>
+
+  <p>真正把这部书推到文学水准之上的，不是编年，而是夹在卷九与卷十之间、只有三万字的<strong>附卷一《遗文辑存》</strong>。它自称收录“手稿、祭文、自序、题记”一百五十篇，实际正文只有十六句：</p>
+
+  <blockquote>
+    <p>四十七人，只我一人九日未出声。此九日是我一生之根，后来的二十年，不过是从这里长出去的枝叶。</p>
+    <p>沈家渡四十七口，我识得其中四十人。余下七个是外乡客，那夜恰好留宿。此事无人替我记，我自记之。</p>
+    <p>我幼时以为水最干净，因为水里能照见人。后来才知，水里照见的，是活着的人。</p>
+    <p>雁门风硬，吹在人身上像有人拿针挑旧伤。我在那里待了一冬，学会了不在风里说话。</p>
+    <p>城中八十日，人皆以为我勇。其实我只是无处可去。无路可走的人，看上去都很勇。</p>
+    <p>一柄刀断过一次，便不能再当它是同一柄刀。断了就断了，此后拿它的人，是另一人。</p>
+  </blockquote>
+
+  <p>这六句，任何一句放进当代散文里都不算弱。“无路可走的人，看上去都很勇”——一句话把英雄叙事整个拆掉了；“一柄刀断过一次，便不能再当它是同一柄刀”——写的是兵器，说的是自己。<strong>尤其“我识得其中四十人”，与前面“四十七个人，四十张脸”互为榫卯</strong>：七张脸忘了，七个是外乡客，恰好留宿，一同死了。这不是巧合，是作者在两个不同卷次里埋下的同一个数字。</p>
+
+  <p>还有三句，几乎就是这部书的自我判词：</p>
+
+  <blockquote>
+    <p>天下事最难者，非杀贼，乃定其罪。罪一定，便有人从此不能翻身；罪不定，便有另一人从此不能闭眼。</p>
+    <p>我常想那末寨之主为何自缢。他留一纸曰“非我所为”。我看了半日，最终把纸烧了。烧的时候我信他。</p>
+    <p>师父说过：剑不收，人就要收。我至今不知他是什么意思。</p>
+  </blockquote>
+
+  <p>“烧的时候我信他”——五个字，抵得上一整部司法档案。一个以“结案”为业的人，最后把唯一的证据烧了；烧的那一刻，他相信了那个人的清白。这是全书对“公道”给出的唯一答案，而它不是结论，是一团火。</p>
+
+  <p>附卷二《后人评》则换了视角：一百五十则村人、故吏、行旅的口述，同样只有十二句话——</p>
+
+  <blockquote>
+    <p>“他写的字极小，像怕占了别人的纸。”</p>
+    <p>“他给过我一封信，说十年后再拆。今年是第九年。”</p>
+    <p>“他不肯住店，宁可在檐下坐一夜。问他，只说‘睡不惯’。”</p>
+    <p>“我见他擦剑，擦得很慢，像在擦一件别人的东西。”</p>
+    <p>“有一回来了官差，问村中有无可疑之人。他说：有一个，是我。”</p>
+  </blockquote>
+
+  <p>“像在擦一件别人的东西”与“像怕占了别人的纸”是同一副笔法：<em>用一个极小的动作，让人显得不属于自己的东西</em>。而“有一个，是我”——这是全书对这个人最精确的总结：他一生都在把自己交出去，又一生都没有被收下。</p>
+
+  <figure>
+    <div class="viz mig aspect-m" data-viz="mig" role="img" aria-label="卷三与卷十的意象密度迁移"><div class="viz-loading">图表载入中…</div></div>
+    <figcaption><b>同一人物的两辈子，用词密度完全不同。</b>空心为卷三（为吏、行走江湖），实心为卷十（隐名、荒村）。剑、琴、书、饼、白、碑在他“活着”的那半生更密；梅、经、粥、铁、风筝在他“隐去”的后半生骤增——<b>“梅”从每万字 2.2 次涨到 15.1 次，“经”从 3.6 涨到 13.2，“风筝”从 0 涨到 4.4，而“琴”从 5.6 跌到 2.3。</b>这不是散漫的用词漂移，而是一次有意识的意象换血：杀人的兵器退场，养人的物事登场。</figcaption>
+  </figure>
+
+  <div class="note">
+    <div class="h">但要说清楚</div>
+    <p>上面这些句子，在全书中大多只出现十几次到几十次；而〔所见〕这一栏共有 26,910 条，其中真正不重复的只有 <strong>6,706 种</strong>——而这 6,706 种，又只是约 <strong>19 个景物短句的三段排列组合</strong>（详见第六章）。也就是说：<em>好句是真的好，但整部书里有文学分量的句子，总共只有几十句。</em></p>
+    <p>这几十句构成了一组“种子”：卷二本传的六节、附一的十六句遗文、附二的十二句评语，加上〔所见〕的十九个景物、〔问答〕的十五组对答、〔记〕的五十余则自述。<b>全书的文学价值集中在这几十句里，其余三千万字是它们的回声。</b></p>
+    <p>赏析若只摘抄佳句，会得到一个远比原文精彩的印象；赏析若只统计复用率，又会错过这些句子本身的分量。两者都是真的。</p>
+  </div>
+</section><section id="s3">
+  <div class="kicker">第三章 · 结构</div>
+  <h2><span class="no">叁</span>结构、体例与流程</h2>
+
+  <p>这部书的形式设计，比它的句子更值得谈。它把一个人拆成两种时间：<strong>横向的档案</strong>（卷四至卷九）与<strong>纵向的编年</strong>（卷三、卷十）。前者是“他留下了什么”，后者是“他一天一天怎么过的”。</p>
+
+  <h3>一半是卷宗，一半是流水账</h3>
+
+  <p>档案部分设计得很聪明：卷五“关系”一人一档，每档五格——初见、共事、裂隙、现状、沈策评；卷六“书简”七百通往来书信；卷七“武学”逐式拆解（源流、起手、步法、气机、破法、伤例）；卷八“器物”（来历、形制、使用、注）；卷九“异闻”汇集江湖传言并逐条“考”与“存疑”。</p>
+
+  <p>这套体例的妙处在于，它天然适合<em>装下矛盾</em>。同一个人，卷五说他“已死”，卷九的传言说他“早有替身”，卷十又说“他从冰河里爬了上来”。三者不必调和——它们本来就是三种史源。序言的“不取其合”，在这里落到了实处。</p>
+
+  <p>但真要用，就会撞上一个硬伤：<strong>卷四有案 900 件，可勘验记录只有 7 种、证物只有 8 种、结案方式只有 6 种</strong>。也就是说，九百桩案子共用同一个“尸格”和同一个“未结，悬”。这批卷宗看起来像卷宗，打开来却只有七句话。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>卷</th><th class="num">条目数</th><th class="num">各字段不重复值</th><th>体例</th></tr></thead>
+      <tbody>
+        <tr><td>卷四 案牍</td><td class="num">900 案</td><td class="num hi">勘验 7 · 证物 8 · 结案 6</td><td>报案 / 案由 / 勘验 / 证物 / 口供 / 沈策批 / 结案</td></tr>
+        <tr><td>卷五 关系</td><td class="num">420 档</td><td class="num hi">沈策评 13 种</td><td>初见 / 共事 / 裂隙 / 现状 / 沈策评</td></tr>
+        <tr><td>卷六 书简</td><td class="num">700 通</td><td class="num hi">正文 575 句 · 藏处 6 种</td><td>某白 / 正文 / 藏处</td></tr>
+        <tr><td>卷七 武学</td><td class="num">320 则</td><td class="num hi">招式名 203 种</td><td>源流 / 起手 / 步法 / 气机 / 破法 / 伤例 / 评</td></tr>
+        <tr><td>卷八 器物</td><td class="num">900 则</td><td class="num hi">名字 15 种 · 形制 6 条</td><td>来历 / 形制 / 使用 / 注</td></tr>
+        <tr><td>卷九 异闻</td><td class="num">90 说</td><td class="num hi">传言 8 条 · 考 6 条</td><td>流传地 / 说者 / 其言曰 / 考 / 存疑</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>这张表暴露的是同一个规律：<strong>体例设得越细，池子就越浅</strong>。字段名一个不少（每个字段都恰好出现 900 次），能被填进去的内容却只有个位数。卷八最典型：九百件器物只有十五个名字，“无鞘”出现六十四次；而“形制”一栏只有六条描述，其中“铜质，径一寸，内无铃舌，故摇之无声”被同时用来描述短匕、风筝、木梳和铜铃。</p>
+
+  <div class="note warn">
+    <div class="h">器物卷的错位（原文实证）</div>
+    <p>【器物 第 1 则】无鞘（短匕，藏于袖）→ 形制：“铜质，径一寸，内无铃舌，故摇之无声。”</p>
+    <p>【器物 第 3 则】一只独眼的风筝 → 形制：“铜质，径一寸，内无铃舌，故摇之无声。”</p>
+    <p>【器物 第 2 则】半张烧焦的地契 → 形制：“共十九封，皆未封口，最早一封为永嘉二十二年。”</p>
+    <p>短匕成了铜铃，地契成了十九封未封口的信。<strong>这不是考据谬误，是字段与名字分别从两个不相干的池子里随机抽取、再拼在一起的结果。</strong></p>
+  </div>
+
+  <figure>
+    <div class="viz vol aspect-v" data-viz="vol" role="img" aria-label="各卷字数分布"><div class="viz-loading">图表载入中…</div></div>
+    <figcaption><b>字数分布（主区线性刻度，小卷放入下方放大区）。</b>卷三与卷十合计 3,068 万字，占 98.2%；其余九卷与两附卷加起来只有 55 万字，最薄的卷二本传仅 643 字。<b>这部书的真实形态是“两卷编年 + 一册附录”</b>，而那册附录里装着的，恰恰是全书写得最好的部分——包括一篇 16 句话的《遗文辑存》和一本 12 句话的《后人评》。</figcaption>
+  </figure>
+
+  <h3>体例的头尾：一本缺了卷一的集子</h3>
+
+  <p>如果只看目录，这是一部编得很整齐的集子：“集分十卷，附二卷”，卷一总纲、卷二本传、卷三编年至卷十后编，附一遗文辑存、附二后人评。但把书翻到正文，会发现两处结构性的断裂：</p>
+
+  <p class="noind" style="padding-left:2em"><strong>一、卷一“总纲”根本没有正文。</strong>目录第一行列了“卷一　总纲”，正文却从“卷二　本传”直接开始——所谓的总纲，只剩目录里的三个字。</p>
+
+  <p class="noind" style="padding-left:2em"><strong>二、两卷附卷插在了卷九与卷十之间。</strong>目录的顺序是“卷十　后编　附一　遗文辑存　附二　后人评”，正文的顺序却是“卷九　异闻 → 附卷一 → 附卷二 → 卷十　后编”。一本正经的档案集，把自己的卷次排乱了。</p>
+
+  <p>这两处不像是作者的疏忽，更像是<strong>文件拼接时的顺序问题</strong>：卷十被整体挪到了末尾，附卷被插进了中间。一部以上千个字段、九百件器物、七百通书信自矜的档案，最后在目录与正文的对应上失手——这件事本身，是理解这部书的一把钥匙：<em>它的细节可以精确到月份，它的整体却常常是错位的。</em></p>
+
+  <h3>流程：一天是怎么写出来的</h3>
+
+  <p>拆开任意一天，会看到一个高度固定的流水线。全书 26,910 个日条，每条恰好 31–32 个字段，顺序几乎不变：</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>时段</th><th>字段</th><th class="num">全书中出现</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td>晨</td><td>晨 / 晨二 / 晨三</td><td class="num">26,910</td><td>起床的三个固定动作（找鞋、看天色、擦刀）</td></tr>
+        <tr><td>日</td><td>行止 / 行止二 / 所见</td><td class="num">26,910</td><td>白天做什么、看见什么</td></tr>
+        <tr><td>事</td><td>事 / 事二 … 事五</td><td class="num">26,910</td><td>当日五件“事”</td></tr>
+        <tr><td>人际</td><td>问答 … 问答四 · 交游 · 言语</td><td class="num">26,910</td><td>四组对话、当日在场者、一句口头禅</td></tr>
+        <tr><td>物</td><td>耳闻 · 饮食 · 伤 · 时价 · 札</td><td class="num">26,910</td><td>传闻、三餐、伤势、物价、收到的物件</td></tr>
+        <tr><td>夜</td><td>记 … 记四 · 夜记 · 梦 · 夜 · 琐记 · 附</td><td class="num">26,910</td><td>自述七则、一梦、一夜、琐事、附记</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="viz flow aspect-f" data-viz="flow" role="img" aria-label="卷三地点随年份整块切换"><div class="viz-loading">图表载入中…</div></div>
+    <figcaption><b>卷三的地点随年号“整块”切换。</b>十四至十九年只有渡口与故里（另约一成半是行路）；二十年之后十年几乎全是州城；二十八年起整块换成天枢阁；三十三年起整块换成缇骑司；三十七年起散成雁门、孤城与行路，直到末年的比例开始混浊。<b>逐日书写本该是连续的，地点却是按“人生阶段”成批更换</b>——这是全书结构最诚实的一面：它确实记得这个人换过几个阶段，只是不记得阶段之间该怎么过渡。</figcaption>
+  </figure>
+
+  <p>这种“整块切换”值得单独记一笔。它说明两件事：一，作者脑子里有一张清晰的<strong>人生分期表</strong>（故里 → 漂泊 → 入阁 → 为吏 → 江湖 → 守城 → 沉河），分期本身是有设计的；二，分期与分期之间的交接却是硬切的，某年除夕前后，地点池整个换掉，没有过渡、没有告别。人生的重大断裂，被处理成一次表格切换。</p>
+
+  <p>这既是一种缺陷，也是一种巧合的忠实——真实的创伤本来就是这样的：不是渐变的，是忽然某天醒来，镇上的人都换了。</p>
+
+  <h3>季节：一本没有气候的书</h3>
+
+  <p>全书 32 种天气，每一种都只绑定 3 个月份，且在 75 年里均匀摊开。“雪”只出现在十二月、正月、二月，每月各约 270–310 次；“雷雨”只出现在 6–8 月，同样三等分。所以这部书<strong>没有一处季节错误，也没有一年“特别冷”</strong>。</p>
+
+  <figure>
+    <div class="viz wx aspect-w" data-viz="wx" role="img" aria-label="天气与月份热力图"><div class="viz-loading">图表载入中…</div></div>
+    <figcaption><b>天气 × 月份。理想均匀值为 8.3%。</b>每个天气词精确地落在它应当出现的三个月里，每个月的占比都紧贴 33%（该词总量被三等分）。这是“正确”的极致：三十年的天气在气候学上无懈可击，在文学上却一片空白——<b>没有荒年，没有灾年，没有哪一年的雪来得早。</b></figcaption>
+  </figure>
+
+  <p>这里藏着一个耐人寻味的悖论：一部以“逐日”为最高形式主张的书，恰恰在最该显出时间的地方——天气、物价、年成——最没有时间。真正的时间感，反而要靠那三十来个反复出现的句子来承担。</p>
+
+  <figure>
+    <div class="viz novel aspect-n" data-viz="novel" role="img" aria-label="新句率随年份衰减"><div class="viz-loading">图表载入中…</div></div>
+    <figcaption><b>“新句率”衰减曲线。</b>每个字段统计“该年首次出现的句子 / 该年总条数”。开头最高：十四年〔所见〕96%、〔饮食〕90%、〔琐记〕91%、〔行止〕80%。此后逐年下滑，但并非一刀切——〔饮食〕〔琐记〕约在二十五年前后先跌到 10% 以下，〔所见〕到四十年代还有 19%，〔行止〕到六十年代才跌到 3%。<b>句子的“库存”是被逐年消耗的：先耗尽的是三餐与琐事，最后耗尽的是动作与景物。</b>图里三十三年（入缇骑司）、三十七年（雁门）、四十年（隐名荒村）三处的明显反弹，对应三次场景大换血——换场景是它唯一还能产出新句的办法。</figcaption>
+  </figure>
+</section><section id="s4">
+  <div class="kicker">第四章 · 双生</div>
+  <h2><span class="no">肆</span>两辈子：沈策与无名者</h2>
+
+  <p>全书最漂亮的结构设计，是<strong>把同一个人分两卷写</strong>。卷三记“沈策”，永嘉十四至三十九年，九千三百六十天；卷十记“无名者”，永嘉四十至八十八年，一万七千五百五十天。两卷体例完全相同，唯一的区别是：</p>
+
+  <blockquote class="big">此卷逐日如卷三，然其名不书，只称“其人”。</blockquote>
+
+  <p>这一句是全书最好的技术性安排。同一套流水线，同一批字段，只换掉一个主语——<em>档案还在，人没了</em>。它把“隐姓埋名”这件抽象的事，变成了一个可以逐日执行的格式约束：从此每一天都必须写成“其人如何”，而不能写“沈策如何”。</p>
+
+  <p>后编的开头交代得很干净：</p>
+
+  <blockquote>
+    <p>永嘉三十九年冬，雁门冰河。江湖上说其人自沉，尸身三年未获。</p>
+    <p>实情是：他从冰河里爬了上来，只是不肯再叫沈策。</p>
+    <p>自此之后，世间无断眉沈，只有一无名者，居于荒村，教村童识字，白日种梅，夜里抄经。追兵来过三次，第三次便不来了。</p>
+    <cite>—— 卷十·小引</cite>
+  </blockquote>
+
+  <p>“追兵来过三次，第三次便不来了”——这是全书写“被遗忘”写得最准的一句。不是被杀，不是和解，只是没人再来了。<strong>遗忘不是一场事件，是一个逐渐稀疏的过程。</strong></p>
+
+  <h3>七则自述：一本书的心脏</h3>
+
+  <p>卷十每天有〔记〕〔记二〕〔记三〕〔记四〕〔夜记〕五则自述，这是全书唯一能听到他内心声音的地方。而它们只有约五十种写法，被用过两万余次。其中最好的一组，恰好构成了一个完整的心理弧线：</p>
+
+  <blockquote>
+    <p>夜里不必再擦刀，手上却仍旧每日做那个动作。做完了才想起来，刀已埋了。</p>
+    <p>村人不问其来历。此地从前死过很多人，活下来的人都不问。</p>
+    <p>抄经抄到“无咎”二字，笔停了很久。这两个字是他自己取的字，取自“无咎者，善补过也”。</p>
+    <p>隐名之后最难的不是不说话，是听见别人骂“断眉沈”时不许接话。有一回差点接了。</p>
+    <p>梅圃里的梅不结果，只为看花。有人问他为何不种能吃的，他答：“能给的就这些。”</p>
+    <p>他偶尔想，若当年不走，今日会在何处。想一想便不再想，因为想了也无用，且会睡不着。</p>
+    <p>追兵第一回来时他躲了，第二回躲了，第三回没躲，站在院中等人来。人没来，此后再无消息。</p>
+  </blockquote>
+
+  <p>七句话，七个层次：身体的惯性（还在擦刀）→ 环境的宽容（村人不问）→ 名字的重量（无咎＝善补过）→ 身份的诱惑（差点接话）→ 价值的重估（梅不结果）→ 悔意的自我禁止（想了也无用）→ 最终的松弛（不再躲）。</p>
+
+  <p>尤其“无咎”二字：他给自己取字“无咎”，典出《周易》“无咎者，善补过也”。<strong>一个人给自己取名“善于弥补过错”，然后用一辈子去补一桩九岁时发生的、根本无从弥补的错。</strong>这个命名是全书的题眼，也是它最文学的一处发明。</p>
+
+  <h3>尾声：一句话的收束</h3>
+
+  <p>全书最后一天，永嘉八十八年九月三十，他“抄了一张清单，写完又烧了”。最后一条〔附〕是：“是日城中戒严，夜不得行。”——一个曾经一夜被杀尽全家的人，晚年听说的最后一件事，是城里戒严、夜里不许出门。</p>
+
+  <p>而全书最后一个日期（八十八年九月三十）之前，八十八年只用掉了 270 天——七十五个年号里，只有这一年没写满三百六十天，恰好停在秋天。<em>它不是写完了，是断了。</em></p>
+
+  <figure>
+    <div class="viz cloud aspect-r" data-viz="wc" role="img" aria-label="全书词云（矩形版）"><div class="viz-loading">图表载入中…</div></div>
+    <figcaption><b>词云（矩形版，前 300 词；悬停可看原始次数）。</b>“有人”出现 14.2 万次，是全书的第一个词——比“沈策”这个名字多出一个数量级。整部书在语法上是一场“有人如何、其人如何”的持续广播：<b>主角几乎从不作为主语出现，他永远是被动语态里的那个“他”。</b>这与本传里“说话声极轻”的设定，在语言层面完全咬合。</figcaption>
+  </figure>
+
+  <div class="note">
+    <div class="h">一个被结构本身证明的主题</div>
+    <p>卷十写“隐名”，用的办法是每天把主语换成“其人”。这个办法在文学上极其有效：读者读到第五千次“其人”时，确实会忘记他叫什么。<strong>形式在这里不是容器，是内容</strong>——它真的让人名消失了。可惜这一点不是设计出来的，是复用机制顺带产生的效果。</p>
+  </div>
+</section><section id="s5">
+  <div class="kicker">第五章 · 人</div>
+  <h2><span class="no">伍</span>人与人：一份设计得极好、却没能活起来的关系表</h2>
+
+  <p>卷五“关系”的写法，是全书设计感最强的地方。每一档五个格子：</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>档位</th><th>人物</th><th>关系</th><th>沈策评</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>谢澍</td><td>师</td><td>“他教不了我一招，却教了我怎么活。临终只留一句：别学我。”</td></tr>
+        <tr><td>1</td><td>谢无咎</td><td>挚友</td><td>“同名不同姓。江湖上常误作一人，其实我比他狠，他比我直。”</td></tr>
+        <tr><td>2</td><td>裴冽</td><td>宿敌</td><td>“他知道我没死，我知道他知道。我们都不作声。”</td></tr>
+        <tr><td>3</td><td>苏澧</td><td>情缘</td><td>“我不答。答了便不能再见面。”</td></tr>
+        <tr><td>4</td><td>阿六</td><td>市井</td><td>（半个饼分他一半的那个孩子）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>前五档写得极好，四句话就把四种关系分得清清楚楚：师徒是“别学我”，挚友是“同名不同姓”，宿敌是“我们都不作声”，情缘是“答了便不能再见面”。尤其“他知道我没死，我知道他知道”——这一句是全书对“宿敌”这套关系最精炼的定义：<em>恨到极致是一种默契</em>。</p>
+
+  <p>“裂隙”一栏更狠。谢无咎的裂隙是“一桩旧案，一个要翻，一个要埋”，裴冽的裂隙是“沈策翻案出逃，裴冽未追；不追，才是最重的一笔”。<strong>“不追才是最重的一笔”——这八个字，比几万字追杀戏都有分量。</strong></p>
+
+  <h3>但这份关系表只有五个人是真的</h3>
+
+  <figure>
+    <div class="viz net aspect-net" data-viz="net" role="img" aria-label="人物共现网络"><div class="viz-loading">图表载入中…</div></div>
+    <figcaption><b>45 个人名的共现网络，905 组边，5.3 万处同时提及。</b>一个真正的人际网络应当有中心（师父、宿敌、爱人）、有疏密、有圈子；这张图却是一个<b>近乎完全图</b>的圆——每两个人都以相近的频次同时出现（前 24 人各被提及 2,058–2,156 次，极差仅 4.5%）。没有任何一对关系比另一对更亲或更疏，也看不出师门、衙门、市井的区隔。<b>它不是社会网络，是抽样均匀的随机配对。</b></figcaption>
+  </figure>
+
+  <div class="stats">
+    <div><b>45</b><span>真实人名</span></div>
+    <div><b>420</b><span>关系档案数</span></div>
+    <div><b>905</b><span>共现配对</span></div>
+    <div><b>&lt;5%</b><span>各人提及次数极差</span></div>
+  </div>
+
+  <p>420 份关系档，只有 45 个名字，剩下的是“裴湛四”“苏霁八”“陆瑄九”这类残名——编号与名字被错位拼接，生成了 66 个不存在的人。<strong>“裴湛”和“裴瑨”、“苏沅”和“苏澧”、“韩瑀”和“韩霈”，两两成对，只差一个字</strong>：这是从一个很小的姓氏池 × 名字池里随机组合的产物。</p>
+
+  <p>更值得注意的是〔交游〕一栏。它每天记“与某某；与某某；另有某某来”，全卷共提及 6.7 万次、45 个名字，而这些名字从四岁到七十八岁几乎没有变过——一个四岁的孩子和一位七十八岁的隐者，交往的是同一批二十个人。</p>
+
+  <div class="note warn">
+    <div class="h">年龄与世界的错位（原文实证）</div>
+    <p>永嘉十四年，他四岁。当日的〔事四〕却是：“街上有人认出他来，低声道：‘断眉沈。’他未答，走得更快些。”</p>
+    <p>同年〔旧事〕：“忽然想起与谢无咎同时伸手去取那一卷，两人的手都停在半空。”</p>
+    <p>同年〔耳闻〕已谈“天枢阁要废一部旧谱”、〔行止二〕已“往旧案房取卷”。</p>
+    <p>这些事按本传要到永嘉二十八年（十八岁）之后才可能发生。<b>卷三的字段池不分年龄：四岁与二十八岁，用的是同一批句子。</b></p>
+  </div>
+
+  <p>这里必须说清楚一件事：<em>这不是“儿童视角的跳跃”，而是句子池与年龄之间根本没有接线</em>。全书唯一按年龄变化过的，只有地点池（见第三章的动线图）——那是作者真正想清楚了的变量。人物、事件、传闻，则从第一天起就是全年龄通用的。</p>
+</section><section id="s6">
+  <div class="kicker">第六章 · 机制</div>
+  <h2><span class="no">陆</span>生成的痕迹：一次冷静的解剖</h2>
+
+  <p>前五章谈的是它想成为什么。这一章谈它实际上是什么。证据是可以复现的：全书 850,781 个字段，去重后只剩 <strong>60,015 句</strong>；把不重复的句子按字符加总，是 <strong>199.9 万字符</strong>，而正文共 <strong>3,123.5 万字</strong>。</p>
+
+  <div class="stats">
+    <div><b>3,123<span>万字</span></b><span>正文总量</span></div>
+    <div><b>200<span>万字</span></b><span>不重复内容</span></div>
+    <div><b>6.4%</b><span>有效信息占比</span></div>
+    <div><b>93.6%</b><span>复用部分</span></div>
+    <div><b>850,781</b><span>字段总数</span></div>
+    <div><b>60,015</b><span>唯一句子</span></div>
+  </div>
+
+  <p>换句话说：<strong>把这部书里所有不同的句子各抄一遍，只有两百万字；剩下两千九百万字，是这两百万字的重复。</strong>这正是本传那句“一日之言不过百句，句句留着半句”的反面——这部书一天要写三十一条，条条是同一句。</p>
+
+  <h3>一、一句话，二十六个物种</h3>
+
+  <p>最经济的写法在〔夜〕一栏：<strong>九句话</strong>，用在 26,910 个夜晚。九句之中，出现最多的是“与月对坐，直到月落”（3,099 次）。〔问答〕四栏各 15 句，〔梦〕14 句，〔伤〕10 句，〔札〕20 句，〔附〕9 句。它们不区分年份、季节、地点、处境——一个人四岁时的梦与七十八岁的梦，出自同一个十四句的池子。</p>
+
+  <figure>
+    <div class="viz reuse aspect-u" data-viz="reuse" role="img" aria-label="各字段的平均复用次数"><div class="viz-loading">图表载入中…</div></div>
+    <figcaption><b>每句话平均被用多少次（对数刻度）。</b>红色一组几乎等于天数 26,910——〔晨三〕6 句、〔夜〕9 句、〔伤〕10 句、〔梦〕14 句、〔问答〕15 句，都是“每天一字不改地抽一句”。绿色一组（〔时价〕〔交游〕〔行止二〕）复用率低，是因为它们做的是<b>随机组合</b>而非固定取值——但那也只是组合，不是新内容。</figcaption>
+  </figure>
+
+  <h3>二、组合式伪多样性</h3>
+
+  <p>有些字段看起来“不重复”，其实是排列组合。以〔所见〕为例：26,910 条中，去重后有 6,706 种，听起来很丰富——但按分号拆开，<strong>总共只有 19 个真正不同的景物短句</strong>，每条从池子里抽三句、换个顺序拼起来：</p>
+
+  <blockquote style="font-family:var(--sans);font-size:14.5px;line-height:2.1">
+    <p>雪落在刀鞘上，不化，积成一条白线；演武场上尘土未落，日头斜照，尘如金粉；集上有卖炭者，肩挑两篓，吆喝声哑。</p>
+    <p>集上有卖炭者，肩挑两篓，吆喝声哑；梅圃里一枝先开，开在背阴处，白得发冷；河上结薄冰，艄公以篙破之，声如碎瓷。</p>
+    <p>河上结薄冰，艄公以篙破之，声如碎瓷；山道上一具已朽的担架，绳子还系着；雪落在刀鞘上，不化，积成一条白线。</p>
+  </blockquote>
+
+  <p>同样的机制也用在〔饮食〕（27 种餐食 × 早中晚三格，共 39 句）、〔琐记〕（38 句 × 三格）、〔行止〕（172 个动作短句拼三格，得到 6,290 种组合）。<strong>“不重复”在数学上成立，在经验上不成立。</strong></p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>字段</th><th class="num">条目</th><th class="num">去重后</th><th class="num">原子句</th><th>生成方式</th></tr></thead>
+      <tbody>
+        <tr><td>〔所见〕</td><td class="num">26,910</td><td class="num">6,706</td><td class="num hi">19</td><td>三句景物随机排列</td></tr>
+        <tr><td>〔行止〕</td><td class="num">26,910</td><td class="num">6,290</td><td class="num hi">172</td><td>三个动作随机排列</td></tr>
+        <tr><td>〔行止二〕</td><td class="num">26,910</td><td class="num">7,115</td><td class="num hi">96</td><td>三个动作随机排列</td></tr>
+        <tr><td>〔饮食〕</td><td class="num">26,910</td><td class="num">1,716</td><td class="num hi">39</td><td>早/午/夜各抽一句</td></tr>
+        <tr><td>〔琐记〕</td><td class="num">26,910</td><td class="num">1,820</td><td class="num hi">38</td><td>三件事随机排列</td></tr>
+        <tr><td>〔时价〕</td><td class="num">26,910</td><td class="num">18,105</td><td class="num hi">—</td><td>米 28–86 文、盐 18–62 文随机取值</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>〔时价〕尤其说明问题：75 年间米价始终在 28 到 86 文之间随机跳动，没有任何趋势——既无荒年暴涨，也无承平回落。全书唯一一处本可以承载“时代”的数据，被写成了匀速噪声。</p>
+
+  <h3>三、字段池错位</h3>
+
+  <p>当名字、形制、科目、结论分别从不同池子里抽取时，就会出现前文提到的那些错位。它们不是偶发，而是系统性的，且可以在每一卷里复现：</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>卷</th><th>错位实例</th><th class="num">池子大小</th></tr></thead>
+      <tbody>
+        <tr><td>卷八 器物</td><td>“无鞘（短匕）”的形制写作“铜质，径一寸，内无铃舌，故摇之无声”</td><td class="num">形制 6 条 / 器物 900 则</td></tr>
+        <tr><td>卷八 器物</td><td>“半张烧焦的地契”的形制写作“共十九封，皆未封口”</td><td class="num">来历 6 条 / 900 则</td></tr>
+        <tr><td>卷四 案牍</td><td>“《洪州米行失窃案》”的案由是“两家因地界相争，各执一契”</td><td class="num">案由 104 条 / 900 案</td></tr>
+        <tr><td>卷四 案牍</td><td>同案两名口供人经常是同一人（“口供一（秦璞）/ 口供二（秦璞）”）</td><td class="num">口供人 29 名随机配</td></tr>
+        <tr><td>卷九 异闻</td><td>同一条传言被安在“卖药人”与“缇骑司旧役”口中，前后相隔十则</td><td class="num">传言 8 条 / 90 则</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>四、体例的自我拆解</h3>
+
+  <p>最耐人寻味的一处，是序言立下的规矩与文本实际的冲突。序言说：</p>
+
+  <blockquote>
+    <p>三、一事而数说者并存之，不取其合，以其不合处最见真情。</p>
+  </blockquote>
+
+  <p>而卷九“异闻”刚好是这句话的考场：90 则传言，实际上只有 8 条不同的“其言曰”，6 条不同的“考”，4 条不同的“存疑”。同一个“断眉沈从不杀女子”被重复 13 次，配以 6 种考语轮换。<strong>“并存数说”本来是为了让矛盾互相照亮，结果变成了同一句话被贴上不同的标签反复播放。</strong></p>
+
+  <p>更微妙的是〔附〕“是日有犬随行半日”——全书出现 1,398 次。一条狗，在 1,398 个不同的日子里，跟着他走了半日。这已经不是纪录，而是韵律了。</p>
+
+  <h3>五、附录也逃不掉：一篇十六句话的“遗文集”</h3>
+
+  <p>附卷一《遗文辑存》是全书写得最好的部分，也最能暴露机制。它标称收录手稿、祭文、自序、题记共 <strong>150 篇</strong>，二十个标题（记阿六、论公道、祭沈家渡文、与苏氏书（未寄）……）；但把这些“篇”的正文全部取出、去重，只剩 <strong>16 句话</strong>。150 篇的平均篇幅，是半句。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>附卷</th><th class="num">标称条目</th><th class="num">去重后正文</th><th>每则结构</th></tr></thead>
+      <tbody>
+        <tr><td>附卷一 遗文辑存</td><td class="num">150 篇</td><td class="num hi">16 句</td><td>〔解题〕+ 正文若干句 + 〔跋〕</td></tr>
+        <tr><td>附卷二 后人评</td><td class="num">150 则</td><td class="num hi">12 句引语</td><td>发言者 + 3–4 句引语 + 〔记〕</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>附卷二的操作更清楚：150 则口述，只有 9 个发言人（渡口老舟子、退卒张某、说书人孙二……），每人被安排了 11–24 次发言；所有引语共 12 句，每则取 3 句（57 则）或 4 句（49 则）或 2 句（44 则），再配一句〔记〕。而〔记〕只有 4 种写法：“此则据口述，未及考”“此则与异闻相左”“此则说者已没，无从再问”“此则与卷宗合”。</p>
+
+  <p>最耐人寻味的是附卷二对“沈策”这个名字的处理：</p>
+
+  <p class="noind" style="padding-left:2em">全书正文中“沈策”出现 8,597 次，其中绝大部分集中在卷二与卷五前五档；“断眉沈”出现 22,641 次；而“其人”出现 13,087 次。<strong>一个人物，三分之二的出场是被一个绰号代称的。</strong></p>
+
+  <p>这也解释了为什么《后人评》读起来那么动人：它每一句都是好的，而它只有十二句。读者在这十二句里遇见的是一个饱满的人；翻过这一页，他就又变回了“其人”。</p>
+
+  <h3>六、少数真正活着的变量</h3>
+
+  <p>但必须公平地记下：这部书并非所有维度都停止了呼吸。有三样东西是真正随时间变化的——</p>
+
+  <p class="noind" style="padding-left:2em"><strong>一、地点。</strong>卷三 39 个地点、卷十 8 个地点，且按人生阶段整块切换（第三章图）。这是全书唯一一个“作者想清楚了”的变量。</p>
+
+  <p class="noind" style="padding-left:2em"><strong>二、物象。</strong>梅、经、粥、铁、风筝在卷十骤增，剑、琴、书递减（第二章图）。这条曲线在统计上是干净的，说明后半部的意象表被整体重写过一遍。</p>
+
+  <p class="noind" style="padding-left:2em"><strong>三、称谓。</strong>卷十的人称从“沈策”改为“其人”，虽然执行不彻底（“断眉沈”仍出现 17,571 次），但方向是对的。</p>
+
+  <p>这三条恰恰说明：<strong>作者有能力让一个维度随时间演化，问题只在于他把这份能力用在了地点和物象上，而没有用在事件、人际与物价上。</strong>这不是作者不会写，是生成流程只在少数环节接入了“时间”。</p>
+
+  <h3>六、一处技术性瑕疵</h3>
+
+  <p>全书混入了 1,948 行繁体字，全部是同一个字：“後”，集中在同一句——“风停了，静得像有人在後面按住了天”。“後面”应为“后面”。这是全文唯一的简繁混用，出现在一句被复用近两千次的句子里，因此被放大了近两千倍。</p>
+
+  <p>这一处小瑕疵反而很有说明力：它证明这些句子是<strong>以整句为单位被复制</strong>的，连错字一起复制。任何对单个句子的修改，都会在全文出现两千处——这也意味着，这部书实际上<b>几乎无法被逐句修订</b>。</p>
+</section><section id="s7">
+  <div class="kicker">第七章 · 结语</div>
+  <h2><span class="no">柒</span>结语：一份被形式拯救、也被形式拖垮的档案</h2>
+
+  <p>这部书值得认真对待，恰恰因为它是一个诚实的失败。</p>
+
+  <p>它的设想是罕见的：不写传奇，写<strong>时间本身</strong>。不问“他做了什么惊天动地的事”，只问“他今天吃了什么、看见了什么、梦见什么”。中国古典叙事里最缺的就是这种耐心——《史记》写列传，《资治通鉴》写大事，没有人真的去写一个人九千三百六十天里平凡的每一天。这部书的野心，是替这个空白补上一块砖。</p>
+
+  <p>它在<strong>体例</strong>上做到了。十卷的划分、字段的命名（〔行止〕〔所见〕〔耳闻〕〔札〕〔夜记〕）、卷二本传的六节格式、卷九异闻的“考—存疑”结构——这些设计放在任何一部严肃的虚构档案里都站得住。尤其“不取其合”四字，是一流的文学主张。</p>
+
+  <p>它在<strong>句子</strong>上部分做到了。“声如碎瓷”“雪落在刀鞘上，不化”“不多，只死剩一个”“四十七个人，四十张脸”“不追，才是最重的一笔”“追兵来过三次，第三次便不来了”——这三十来个句子，密度和分寸都在水准之上，足以支撑一个短篇。</p>
+
+  <p>它在<strong>执行</strong>上彻底失败了。93.6% 的正文是这三十来个句子的排列组合；关系表只有五个人是活的；器物卷把短匕写成铜铃；四岁的孩子已经被人叫作“断眉沈”；一个立志“不取其合”的人，写下了一部所有记载都完全雷同的档案。</p>
+
+  <blockquote class="big">
+    <p>一天一天地写，是这部书最大的美德；<br>每一天都写同一句，是这部书最大的悲剧。</p>
+  </blockquote>
+
+  <p>而这个悲剧本身，意外地成了它最好的隐喻。序言说：“以其不合处最见真情。”——这部书最动人的地方，恰恰是它<b>该合的地方不合</b>：三十年的天气一丝不苟，人生的转折却硬切；名字改成了“其人”，却还叫了 17,571 次“断眉沈”；说好“我不会走”，最后还是走了。</p>
+
+  <p>一个想用档案抹掉自己的人，最后被档案的<b>随机性</b>抹掉了——不是他想要的抹法。他用四十九年学怎么放下刀，而这部书，用两千九百万字，证明了一件事：</p>
+
+  <blockquote class="big" style="border-left-color:var(--gold)">
+    记忆不是把同一天重复两万次，<br>而是敢于让每一天都不一样。
+  </blockquote>
+
+  <div class="note">
+    <div class="h">如何读它</div>
+    <p><b>当作长篇读，会失望。</b>两千九百万字的重复，任何读者都撑不过第一卷。</p>
+    <p><b>当作档案读，会惊喜。</b>把它当成一部真实出土的残缺卷宗：只看卷二、卷五前五档、卷十的五则自述、卷九的八条传言，以及散落在八百多万行里的那三十来个好句子——它是一部相当出色的中篇。</p>
+    <p class="noind" style="font-family:var(--sans);font-size:13px;color:var(--ink3);margin-top:14px">
+      建议读法：先读序言与卷二（约一千字），再读附卷一《遗文辑存》的十六句、附卷二《后人评》的十二句，然后读卷五第 0–4 号（约六百字）与卷十前三年，最后在卷三里随机抽三十天。总计约一万字，能拿到这部书九成以上的价值。
+    </p>
+  </div>
+
+  <figure>
+    <div class="viz cloud aspect-r" data-viz="wc" role="img" aria-label="词云（矩形版）"><div class="viz-loading">图表载入中…</div></div>
+    <figcaption><b>再回看这张词云（矩形版）。</b>“有人”站在最中心，占全书的语法中心位。一个关于“一个人”的故事，最后被写成了“有人”的故事——<b>“有人”是这部书真正的主角，而沈策只是“有人”里的一个。</b>这或许是它无意中抵达的最高处：它想写一个被遗忘的人，结果写成了所有人都在被遗忘。</figcaption>
+  </figure>
+</section><footer>
+  <div class="sign">文末</div>
+  <p class="noind">本文所有数字均由脚本从原文直接统计得出：解析 935,682 行、26,910 个日条、850,781 个字段；分词使用 jieba 全量切分。图表以 base64 内嵌，页面离线亦可完整打开。</p>
+  <p class="noind">赏析对象：《沈策古风剧情设定完整版》· 100,683,627 字节 · UTF-8 · 成文日期不详。</p>
+</footer>
+</div>
+
+<script>window.SC_DATA={"wc":[["有人",1.0],["自己",0.9967],["半日",0.9933],["夜里",0.99],["一碗",0.9867],["渡口",0.9833],["一句",0.98],["不问",0.9767],["说话",0.9733],["哪儿",0.97],["一斗",0.9667],["那人",0.9633],["听见",0.96],["半个",0.9567],["为何",0.9533],["他答",0.95],["一日",0.9467],["梦见",0.9433],["不必",0.94],["午后",0.9367],["梅圃",0.9333],["忽然",0.93],["一盏",0.9267],["想起",0.9233],["一斤",0.92],["天亮",0.9167],["水声",0.9133],["记得",0.91],["抄经",0.9067],["追兵",0.9033],["未答",0.9],["听说",0.8967],["识字",0.8933],["十岁",0.89],["走时",0.8867],["断眉",0.8833],["人来",0.88],["起身",0.8767],["认得",0.8733],["手上",0.87],["无人",0.8667],["檐下",0.8633],["旧案",0.86],["时辰",0.8567],["替人",0.8533],["城中",0.85],["二字",0.8467],["此事",0.8433],["来历",0.84],["箱底",0.8367],["无咎",0.8333],["笔停",0.83],["动作",0.8267],["村童",0.8233],["别人",0.82],["隐名",0.8167],["最后",0.8133],["少许",0.81],["水泡",0.8067],["一回",0.8033],["邻家",0.8],["天未亮",0.7967],["门槛",0.7933],["夜半",0.79],["门外",0.7867],["他人",0.7833],["一卷",0.78],["未见",0.7767],["三人",0.7733],["不再",0.77],["一条",0.7667],["只有",0.7633],["问话",0.76],["回来",0.7567],["这个",0.7533],["当年",0.75],["第一",0.7467],["动手",0.7433],["铺子",0.74],["回头",0.7367],["声音",0.7333],["后来",0.73],["石阶",0.7267],["一场",0.7233],["旧衣",0.72],["一只",0.7167],["街上",0.7133],["今日",0.71],["孤城记",0.7067],["两句",0.7033],["回去",0.7],["老者",0.6967],["孩子",0.6933],["屋顶",0.69],["见血",0.6867],["沈家",0.6833],["最难",0.68],["不会",0.6767],["三张",0.6733],["孩童",0.67],["官差",0.6667],["抓药",0.6633],["此地",0.66],["不许",0.6567],["变成",0.6533],["人争",0.65],["总有",0.6467],["藏于",0.6433],["村中",0.64],["没人",0.6367],["事后",0.6333],["无咎者",0.63],["补过",0.6267],["人少",0.6233],["问路",0.62],["不要",0.6167],["另有",0.6133],["无用",0.61],["一眼",0.6067],["哪里",0.6033],["那人答",0.6],["旧宅",0.5967],["一块",0.5933],["一根",0.59],["一刻",0.5867],["头面",0.5833],["许久",0.58],["叩门",0.5767],["两步",0.5733],["一段",0.57],["阶上",0.5667],["寻到",0.5633],["门前",0.56],["时衣",0.5567],["认出",0.5533],["他来",0.55],["低声",0.5467],["快些",0.5433],["终究",0.54],["争到",0.5367],["这人",0.5333],["真冷",0.53],["先算",0.5267],["过账",0.5233],["不争",0.52],["每月",0.5167],["几回",0.5133],["下去",0.51],["抄到",0.5067],["手腕",0.5033],["不了",0.5],["上来",0.4967],["当街",0.4933],["拦住",0.49],["偿命",0.4867],["谁家",0.4833],["过去",0.48],["睡不着",0.4767],["市中",0.4733],["围打",0.47],["救人",0.4667],["两担",0.4633],["其间",0.46],["站住",0.4567],["是夜",0.4533],["开门",0.45],["上放",0.4467],["后半夜",0.4433],["雁门",0.44],["一停",0.4367],["下棋",0.4333],["信到",0.43],["他读",0.4267],["两遍",0.4233],["傍晚",0.42],["铜钱",0.4167],["仍旧",0.4133],["刀鞘",0.41],["想一想",0.4067],["三处",0.4033],["十日",0.4],["这事",0.3967],["取自",0.3933],["消息",0.39],["从前",0.3867],["半盏",0.3833],["四十七个",0.38],["麻绳",0.3767],["村口",0.3733],["每日",0.37],["上午",0.3667],["教到",0.3633],["灶间",0.36],["日暮",0.3567],["独眼",0.3533],["风筝",0.35],["发抖",0.3467],["第二回",0.3433],["第三回",0.34],["院中",0.3367],["没来",0.3333],["不多",0.33],["修枝",0.3267],["剪下",0.3233],["枝用",0.32],["捆好",0.3167],["只教到",0.3133],["飞得",0.31],["不高",0.3067],["身上",0.3033],["偶尔",0.3],["何处",0.2967],["且会",0.2933],["替何",0.29],["掌上",0.2867],["村中教",0.2833],["以后",0.28],["多识",0.2767],["字会",0.2733],["麻烦",0.27],["茅草",0.2667],["扫院",0.2633],["煮粥",0.26],["差点",0.2567],["死过",0.2533],["下来",0.25],["结果",0.2467],["只为",0.2433],["看花",0.24],["不种",0.2367],["这些",0.2333],["方子",0.23],["三帖",0.2267],["一局",0.2233],["三子",0.22],["人言",0.2167],["沈策",0.2133],["多半",0.21],["这样",0.2067],["名字",0.2033],["反而",0.2],["一遍",0.1967],["书页",0.1933],["一滴",0.19],["为止",0.1867],["一张",0.1833],["一封",0.18],["多少",0.1767],["一部",0.1733],["旧伤",0.17],["后生",0.1667],["七斤",0.1633],["几斤",0.16],["重了",0.1567],["习惯",0.1533],["不来",0.15],["出门",0.1467],["走远些",0.1433],["半块",0.14],["一具",0.1367],["无关",0.1333],["人多",0.13],["先放",0.1267],["当时",0.1233],["案子",0.12],["翻不动",0.1167],["翻到",0.1133],["翻得动",0.11],["有关",0.1067],["放下",0.1033],["我数",0.1],["这么晚",0.0967],["走路",0.0933],["四十张",0.09],["肯替",0.0867],["作证",0.0833],["我肯",0.08],["一文钱",0.0767],["有伤",0.0733],["碍事",0.07],["墙上",0.0667],["一名",0.0633],["三次",0.06],["冷饭",0.0567],["琴弦",0.0533],["无从",0.05],["纸上",0.0467],["旧信",0.0433],["烧饼",0.04],["能证",0.0367],["东西",0.0333],["母亲",0.03],["墙根",0.0267],["翻出",0.0233],["吃饭",0.02],["所赠",0.0167],["麦饭",0.0133],["野菜",0.01],["问其姓",0.0067],["答完",0.0033]],"wcRaw":[["有人",141768],["自己",61985],["半日",44612],["夜里",43313],["一碗",41741],["渡口",39275],["一句",39199],["不问",37188],["说话",36429],["哪儿",36285],["一斗",34388],["那人",34318],["听见",34101],["半个",33516],["为何",32834],["他答",31220],["一日",30251],["梦见",29918],["不必",29527],["午后",28050],["梅圃",27883],["忽然",27665],["一盏",27008],["想起",26910],["一斤",26910],["天亮",26293],["水声",25388],["记得",25310],["抄经",24974],["追兵",23996],["未答",23026],["听说",22101],["识字",21630],["十岁",19523],["走时",19106],["断眉",18885],["人来",18787],["起身",18671],["认得",18527],["手上",18473],["无人",18166],["檐下",17982],["旧案",17861],["时辰",17797],["替人",17700],["城中",17293],["二字",16865],["此事",16346],["来历",16069],["箱底",16012],["无咎",15237],["笔停",15237],["动作",15221],["村童",15208],["别人",15079],["隐名",15008],["最后",14999],["少许",14981],["水泡",14864],["一回",14484],["邻家",14458],["天未亮",14133],["门槛",14026],["夜半",14003],["门外",13894],["他人",13801],["一卷",13705],["未见",13656],["三人",13637],["不再",13509],["一条",13191],["只有",13082],["问话",12932],["回来",12917],["这个",12809],["当年",12721],["第一",12705],["动手",12626],["铺子",12572],["回头",12519],["声音",12491],["后来",12491],["石阶",12470],["一场",12212],["旧衣",12152],["一只",12135],["街上",12128],["今日",12102],["孤城记",12035],["两句",11968],["回去",11955],["老者",11944],["孩子",11773],["屋顶",11694],["见血",11600],["沈家",11583],["最难",11530],["不会",11461],["三张",11438],["孩童",11427],["官差",11412],["抓药",11397],["此地",11338],["不许",11325],["变成",11252],["人争",11166],["总有",11142],["藏于",11065],["村中",11041],["没人",11023],["事后",11006],["无咎者",10884],["补过",10884],["人少",10763],["问路",10730],["不要",10632],["另有",10552],["无用",10542],["一眼",10459],["哪里",10446],["那人答",10342],["旧宅",10212],["一块",9897],["一根",9867],["一刻",9847],["头面",9823],["许久",9804],["叩门",9751],["两步",9727],["一段",9686],["阶上",9672],["寻到",9671],["门前",9671],["时衣",9671],["认出",9668],["他来",9668],["低声",9668],["快些",9668],["终究",9668],["争到",9658],["这人",9658],["真冷",9658],["先算",9658],["过账",9658],["不争",9658],["每月",9651],["几回",9651],["下去",9643],["抄到",9635],["手腕",9635],["不了",9630],["上来",9624],["当街",9623],["拦住",9623],["偿命",9623],["谁家",9623],["过去",9623],["睡不着",9608],["市中",9606],["围打",9606],["救人",9606],["两担",9597],["其间",9580],["站住",9572],["是夜",9570],["开门",9570],["上放",9570],["后半夜",9570],["雁门",9553],["一停",9526],["下棋",9523],["信到",9455],["他读",9455],["两遍",9455],["傍晚",9445],["铜钱",9413],["仍旧",9377],["刀鞘",9375],["想一想",9314],["三处",9286],["十日",9214],["这事",9183],["取自",9084],["消息",9080],["从前",9018],["半盏",8996],["四十七个",8945],["麻绳",8939],["村口",8893],["每日",8875],["上午",8867],["教到",8867],["灶间",8861],["日暮",8861],["独眼",8853],["风筝",8853],["发抖",8851],["第二回",8817],["第三回",8817],["院中",8817],["没来",8817],["不多",8812],["修枝",8809],["剪下",8809],["枝用",8809],["捆好",8809],["只教到",8807],["飞得",8802],["不高",8802],["身上",8797],["偶尔",8776],["何处",8776],["且会",8776],["替何",8772],["掌上",8772],["村中教",8767],["以后",8767],["多识",8767],["字会",8767],["麻烦",8767],["茅草",8756],["扫院",8750],["煮粥",8750],["差点",8745],["死过",8733],["下来",8733],["结果",8724],["只为",8724],["看花",8724],["不种",8724],["这些",8724],["方子",8701],["三帖",8701],["一局",8679],["三子",8679],["人言",8636],["沈策",8597],["多半",8547],["这样",8538],["名字",8366],["反而",8348],["一遍",8281],["书页",8248],["一滴",8098],["为止",8066],["一张",7907],["一封",7784],["多少",7764],["一部",7672],["旧伤",7555],["后生",7553],["七斤",7351],["几斤",7287],["重了",7287],["习惯",7287],["不来",7283],["出门",7271],["走远些",7263],["半块",7248],["一具",7228],["无关",7225],["人多",7221],["先放",7220],["当时",7175],["案子",7172],["翻不动",7172],["翻到",7172],["翻得动",7172],["有关",7165],["放下",7157],["我数",7157],["这么晚",7115],["走路",7115],["四十张",7087],["肯替",7070],["作证",7070],["我肯",7070],["一文钱",7070],["有伤",7039],["碍事",7039],["墙上",7036],["一名",7035],["三次",6920],["冷饭",6898],["琴弦",6844],["无从",6815],["纸上",6763],["旧信",6725],["烧饼",6699],["能证",6678],["东西",6611],["母亲",6587],["墙根",6532],["翻出",6507],["吃饭",6421],["所赠",6388],["麦饭",6365],["野菜",6365],["问其姓",6340],["答完",6340]],"vol":[["卷十 · 后编（无名者纪年）",19877211],["卷三 · 编年（逐日）",10803021],["卷四 · 案牍",171552],["卷八 · 器物",112896],["卷六 · 书简",108258],["卷五 · 关系",58996],["卷七 · 武学",47899],["附一 · 遗文辑存",30590],["附二 · 后人评",16020],["卷九 · 异闻",8026],["卷二 · 本传",643]],"years":["十四","十五","十六","十七","十八","十九","二十","二十一","二十二","二十三","二十四","二十五","二十六","二十七","二十八","二十九","三十","三十一","三十二","三十三","三十四","三十五","三十六","三十七","三十八","三十九","四十","四十一","四十二","四十三","四十四","四十五","四十六","四十七","四十八","四十九","五十","五十一","五十二","五十三","五十四","五十五","五十六","五十七","五十八","五十九","六十","六十一","六十二","六十三","六十四","六十五","六十六","六十七","六十八","六十九","七十","七十一","七十二","七十三","七十四","七十五","七十六","七十七","七十八","七十九","八十","八十一","八十二","八十三","八十四","八十五","八十六","八十七","八十八"],"novel":{"所见":[96.39,94.44,88.06,83.33,75.0,72.5,73.89,70.28,62.78,61.39,53.89,53.89,51.67,54.72,42.78,43.06,40.83,43.33,41.11,35.28,31.67,33.33,32.22,25.0,32.22,23.61,19.44,23.89,21.11,21.67,20.83,19.17,19.44,13.06,18.89,15.83,18.06,15.56,14.72,12.78,11.94,10.83,12.22,9.17,8.61,9.17,7.22,7.78,7.22,6.94,5.83,7.78,4.72,3.89,6.39,5.83,3.89,7.22,4.17,6.94,3.89,3.89,4.72,3.61,2.78,2.5,3.33,2.78,2.78,3.61,2.78,1.94,2.22,1.11,2.59],"饮食":[90.28,71.67,63.06,46.39,41.67,30.28,26.39,24.72,16.67,11.11,11.11,5.0,7.5,6.11,4.44,3.33,3.61,2.5,1.67,0.83,1.67,1.11,0.56,1.11,0.83,0.83,0.28,0.0,0.56,0.83,0.28,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.28,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"琐记":[90.83,76.11,60.56,48.06,45.56,30.56,26.94,22.5,20.0,14.44,13.61,9.72,9.72,7.5,5.28,5.28,2.78,2.78,2.78,1.67,2.22,1.11,1.67,0.28,0.83,0.56,0.56,0.83,0.28,0.0,0.0,0.0,0.28,0.28,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"行止":[80.0,58.33,45.56,36.94,32.78,44.17,75.56,49.72,40.28,37.5,31.39,29.44,24.44,24.44,80.83,58.61,43.06,38.06,35.83,73.61,49.44,32.78,29.72,76.11,58.33,42.22,79.17,55.0,41.67,31.94,32.78,30.0,23.89,21.11,17.78,18.33,17.22,13.89,14.17,14.17,11.39,8.33,11.94,6.67,8.61,5.28,3.06,5.56,3.06,4.44,4.17,4.44,5.28,1.94,1.94,2.78,3.33,0.56,2.78,1.94,1.11,0.83,1.67,0.83,0.28,0.28,0.83,0.28,0.56,0.0,0.83,0.28,1.11,0.28,0.37],"事":[38.61,15.56,6.67,9.44,7.5,7.22,6.94,6.39,7.5,5.28,6.67,5.56,5.28,6.11,5.0,7.22,6.39,7.22,4.17,4.72,6.67,6.39,5.0,3.89,4.44,7.22,10.28,7.22,5.0,5.56,4.17,6.11,6.11,6.11,7.5,4.17,6.67,4.17,4.72,6.39,4.44,4.72,4.44,6.11,3.33,5.0,5.28,3.89,3.61,5.28,4.17,3.61,4.44,4.17,5.28,4.17,4.44,4.17,3.89,4.72,6.11,2.5,4.17,4.17,4.17,1.67,3.89,1.94,4.17,3.06,3.89,0.83,4.72,3.89,2.96]},"mig":[["琴",5.56,2.31],["书",11.32,6.73],["饼",7.97,5.54],["雪",3.64,2.45],["碑",1.45,0.58],["雁",3.74,2.81],["剑",10.21,7.4],["白",5.42,2.54],["铜钱",3.42,2.64],["信",13.6,11.72],["米",15.78,13.41],["酒",12.45,12.28],["月",16.03,15.65],["河",8.38,7.83],["渡口",10.42,11.36],["雨",6.97,6.33],["坟",2.63,2.2],["药",5.82,6.79],["盐",14.08,17.63],["刀",13.26,16.45],["血",5.23,5.29],["茶",2.83,2.9],["粥",3.62,8.05],["经",3.6,13.22],["梅",2.19,15.1],["铁",0.0,5.47],["风筝",0.0,4.38]],"pp":["柳琤","裴瑨","卫慎","江澈","裴湛","楚珩","苏霁","商砚","温岫","陆玠","何霈","韩瑀","韩霈","温肃","秦璞","柳琰","商岫","沈熠","顾昀","谢璩","卫琮","谢韫","苏沅","沈澈"],"cnt":[2156,2145,2144,2136,2135,2122,2111,2111,2104,2102,2096,2089,2087,2085,2080,2076,2074,2069,2068,2067,2066,2062,2061,2058],"pair":[[0,17,142],[22,18,139],[8,1,132],[16,1,131],[4,18,130],[16,7,130],[7,23,129],[7,12,129],[5,11,128],[9,12,128],[3,1,127],[2,13,127],[0,18,126],[7,17,126],[0,6,126],[6,11,125],[13,6,125],[23,17,124],[5,3,124],[7,14,124],[0,19,124],[23,13,123],[10,7,123],[15,3,123],[3,11,123],[3,18,122],[6,21,122],[22,11,121],[2,12,121],[16,21,121],[3,17,121],[4,11,120],[5,4,120],[8,12,120],[6,9,120],[19,12,119],[3,13,119],[9,18,119],[2,7,119],[2,3,119],[8,19,119],[7,8,119],[20,13,119],[2,5,119],[2,8,118],[10,15,118],[2,1,118],[2,0,118],[0,1,118],[13,9,118],[3,9,118],[5,23,118],[23,11,118],[14,22,117],[10,3,117],[10,19,117],[10,1,117],[0,12,117],[5,1,117],[4,21,117],[16,0,117],[13,1,117],[3,19,116],[14,21,116],[3,4,116],[15,13,116],[13,19,116],[10,13,116],[0,5,116],[20,16,116],[6,19,116],[10,11,115],[22,4,115],[0,11,115],[15,6,115],[3,6,115],[8,13,115],[22,19,115],[22,1,114],[10,8,114],[2,16,114],[20,0,114],[14,12,114],[9,11,114],[3,12,114],[15,23,114],[8,22,113],[2,19,113],[15,5,113],[8,18,113],[1,21,113],[22,12,113],[10,0,113],[22,21,113],[0,21,113],[2,22,113],[2,9,113],[4,19,113],[14,4,112],[16,13,112],[0,4,112],[5,6,112],[15,18,112],[5,17,112],[3,14,112],[10,5,112],[6,1,111],[17,18,111],[3,22,111],[0,9,111],[7,3,111],[0,3,111],[8,11,111],[5,9,111],[13,11,111],[2,14,111],[15,4,110],[8,9,110],[3,23,110],[20,12,110],[20,23,110],[20,11,110],[19,21,109],[12,18,109],[20,14,109],[10,18,109],[15,21,109],[17,8,109],[20,15,109],[16,5,109],[7,19,109],[16,6,109],[1,19,109],[15,14,108],[16,15,108],[20,1,108],[16,4,108],[15,9,108],[7,5,108],[10,14,108],[14,9,108],[20,9,108],[15,1,108],[16,23,108],[17,19,108],[20,18,108],[16,14,108],[10,9,108],[19,18,107],[2,6,107],[2,17,107],[23,22,107],[20,8,107],[10,20,107],[0,13,107],[23,1,106],[7,6,106],[10,23,106],[5,22,106],[10,4,106],[10,6,106],[4,12,106],[17,1,106],[0,14,106],[1,9,106],[21,18,106],[20,21,106],[8,21,106],[3,8,105],[0,22,105],[2,20,105],[23,6,105],[22,9,105],[2,21,105],[2,23,105],[23,4,105],[17,11,105],[5,18,105],[4,1,105],[23,14,105],[14,11,105],[7,22,104],[4,9,104],[6,4,104],[16,19,104],[13,22,104],[6,18,104],[20,6,104],[7,4,104],[8,14,104],[5,12,104],[2,4,104],[7,9,104],[15,12,104],[17,9,104],[14,19,104],[23,19,103],[17,13,103],[0,15,103],[23,12,103],[20,17,103],[10,22,103],[8,6,103],[11,12,103],[7,15,103],[13,14,103],[5,14,103],[7,1,102],[17,4,102],[20,19,102],[1,11,102],[14,6,102],[16,8,102],[3,21,102],[19,9,101],[16,22,101],[1,12,101],[14,1,101],[13,12,101],[23,8,101],[20,7,101],[17,12,101],[20,3,101],[0,23,101],[7,13,101],[14,18,100],[2,15,100],[16,11,100],[10,2,100],[2,11,100],[13,21,100],[20,5,100],[7,21,100],[21,9,100],[15,22,100],[7,18,99],[15,17,99],[21,12,99],[7,0,99],[1,18,99],[0,8,99],[20,4,98],[5,19,98],[10,21,98],[10,16,98],[16,17,98],[2,18,98],[5,13,98],[15,19,98],[16,9,97],[17,22,96],[23,21,96],[17,14,96],[20,22,95],[16,18,95],[11,18,95],[17,21,94],[17,6,94],[6,12,94],[10,17,94],[15,11,93],[5,8,93],[15,8,93],[13,4,93],[13,18,92],[21,11,92],[7,11,91],[8,4,91],[23,9,91],[23,18,91],[16,3,91],[19,11,90],[10,12,90],[22,6,89],[16,12,87],[5,21,85]],"wx":{"风紧，天欲雪":[[1,35.3],[2,33.5],[12,31.2]],"霜重":[[1,33.1],[2,33.9],[12,33.0]],"阴，冻":[[1,33.8],[2,33.6],[12,32.6]],"阴，微寒":[[1,33.9],[2,29.8],[12,36.3]],"大雪":[[1,33.5],[2,36.8],[12,29.6]],"雪":[[1,33.3],[2,34.6],[12,32.1]],"雪止，天墨":[[1,30.6],[2,34.0],[12,35.4]],"晴，冰未解":[[1,34.0],[2,31.8],[12,34.1]],"风起，尘扬":[[3,35.1],[4,32.9],[5,32.0]],"雨，泥泞":[[3,32.6],[4,33.5],[5,33.9]],"晴":[[3,33.4],[4,35.1],[5,31.4]],"阴":[[3,33.1],[4,30.7],[5,36.2]],"微雨":[[3,31.9],[4,34.2],[5,33.9]],"晴，风软":[[3,34.0],[4,32.9],[5,33.1]],"细雨终日":[[3,32.1],[4,34.3],[5,33.7]],"阴，有雾":[[3,34.4],[4,33.1],[5,32.5]],"暴雨一时":[[6,32.4],[7,36.8],[8,30.8]],"阴，蝉噪":[[6,32.3],[7,36.0],[8,31.7]],"雨后，水涨":[[6,34.6],[7,30.8],[8,34.6]],"晴，酷热":[[6,34.8],[7,32.9],[8,32.3]],"燥热，夜不凉":[[6,31.2],[7,31.9],[8,37.0]],"晴，无风":[[6,33.8],[7,31.6],[8,34.6]],"雷雨":[[6,34.7],[7,33.4],[8,31.9]],"闷":[[6,32.8],[7,33.3],[8,33.9]],"阴，风起":[[9,35.1],[10,32.2],[11,32.7]],"秋高":[[9,34.9],[10,34.4],[11,30.6]],"夜露重":[[9,32.8],[10,33.5],[11,33.7]],"阴，雁南":[[9,33.9],[10,30.4],[11,35.7]],"细雨":[[9,33.6],[10,34.0],[11,32.4]],"霜降":[[9,33.1],[10,35.4],[11,31.5]],"风大，叶落":[[9,34.3],[10,31.8],[11,33.9]],"晴，天阔":[[9,31.3],[10,34.0],[11,34.6]]},"reuse":[["晨三",26910,4485.0,6],["夜",26910,2990.0,9],["伤",26910,2691.0,10],["旧事",26910,1922.1,14],["梦",26910,1922.1,14],["问答",26910,1794.0,15],["问答二",26910,1794.0,15],["问答三",26910,1794.0,15],["问答四",26910,1794.0,15],["札",26910,1345.5,20],["附",12028,1336.4,9],["记二",26910,517.5,52],["记四",26910,517.5,52],["夜记",26910,517.5,52],["记",27060,483.2,56],["晨",26910,312.9,86],["晨二",26910,312.9,86],["言语",26910,67.3,400],["耳闻",26910,37.0,728],["注",1314,29.9,44],["记三",26910,17.7,1524],["事",26910,17.5,1540],["事二",26910,17.5,1539],["事三",26910,17.4,1548],["事四",26910,17.0,1580],["事五",26910,17.0,1579],["饮食",26910,15.7,1716],["琐记",26910,14.8,1820],["行止",26910,4.3,6290],["所见",26910,4.0,6706],["行止二",26910,3.8,7115],["交游",26910,2.2,12468],["时价",26910,1.5,18105]],"flow":{"groups":["渡口","州城","天枢阁","缇骑司","雁门","孤城","行路"],"rows":[["十四",85.3,0.0,0.0,0.0,0.0,0.0,14.7],["十五",85.8,0.0,0.0,0.0,0.0,0.0,14.2],["十六",84.7,0.0,0.0,0.0,0.0,0.0,15.3],["十七",85.0,0.0,0.0,0.0,0.0,0.0,15.0],["十八",85.8,0.0,0.0,0.0,0.0,0.0,14.2],["十九",86.9,0.0,0.0,0.0,0.0,0.0,13.1],["二十",9.7,90.3,0.0,0.0,0.0,0.0,0.0],["二十一",12.8,87.2,0.0,0.0,0.0,0.0,0.0],["二十二",7.2,92.8,0.0,0.0,0.0,0.0,0.0],["二十三",8.9,91.1,0.0,0.0,0.0,0.0,0.0],["二十四",13.6,86.4,0.0,0.0,0.0,0.0,0.0],["二十五",11.7,88.3,0.0,0.0,0.0,0.0,0.0],["二十六",10.8,89.2,0.0,0.0,0.0,0.0,0.0],["二十七",11.1,88.9,0.0,0.0,0.0,0.0,0.0],["二十八",0.0,0.0,88.3,0.0,0.0,0.0,11.7],["二十九",0.0,0.0,85.3,0.0,0.0,0.0,14.7],["三十",0.0,0.0,85.6,0.0,0.0,0.0,14.4],["三十一",0.0,0.0,88.6,0.0,0.0,0.0,11.4],["三十二",0.0,0.0,84.7,0.0,0.0,0.0,15.3],["三十三",0.0,12.2,0.0,59.7,0.0,0.0,28.1],["三十四",0.0,14.7,0.0,54.4,0.0,0.0,30.8],["三十五",0.0,14.2,0.0,57.5,0.0,0.0,28.3],["三十六",0.0,12.2,0.0,58.6,0.0,0.0,29.2],["三十七",11.1,25.6,15.3,0.0,13.3,10.0,24.7],["三十八",13.1,23.9,12.5,0.0,11.7,13.1,25.8],["三十九",13.1,24.4,12.2,0.0,12.2,15.0,23.1]]}};</script>
+<script>
+/* 图表渲染引擎：全部用原生 JS + SVG/Canvas，无外部依赖，离线可用。 */
+(function () {
+  'use strict';
+  var D = window.SC_DATA;
+  var NS = 'http://www.w3.org/2000/svg';
+  var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var INK = '#241f19', INK2 = '#4a4038', INK3 = '#7a6d5d', RED = '#8c2f22',
+      GOLD = '#a8813f', LINE = '#d6cab3', PAPER = '#f5f0e6';
+
+  /* ---------- 缓动 ---------- */
+  function eOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function eInOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function easeOutBack(t) { var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+
+  /* ---------- 工具 ---------- */
+  function el(name, attr) {
+    var e = document.createElementNS(NS, name);
+    if (attr) for (var k in attr) e.setAttribute(k, attr[k]);
+    return e;
+  }
+  function txt(x, y, s, opt) {
+    opt = opt || {};
+    var t = el('text', {
+      x: x, y: y, 'text-anchor': opt.anchor || 'start',
+      'font-size': opt.size || 10, fill: opt.fill || INK3,
+      'font-family': opt.kai ? 'STKaiti, KaiTi, serif' : 'Microsoft YaHei, PingFang SC, sans-serif',
+      'letter-spacing': opt.ls || 0
+    });
+    if (opt.weight) t.setAttribute('font-weight', opt.weight);
+    t.textContent = s;
+    return t;
+  }
+  function fmt(n) {
+    if (n >= 1e8) return (n / 1e8).toFixed(2) + ' 亿';
+    if (n >= 1e4) return (n / 1e4).toFixed(n >= 1e5 ? 0 : 1) + ' 万';
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function comma(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ---------- 调度：进入视口才播放，单一 rAF 循环 ---------- */
+  var loops = new Set();       // {fn, box}
+  var running = false, last = 0, acc = 0;
+  var FRAME = 1000 / 32;       // 32fps 足够，省电
+
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min(ts - last, 80);
+    last = ts; acc += dt;
+    if (acc >= FRAME) {
+      acc = 0;
+      loops.forEach(function (o) { try { o.fn(ts); } catch (e) {} });
+    }
+    if (loops.size) requestAnimationFrame(frame); else { running = false; last = 0; }
+  }
+  function activate(o) {
+    if (!loops.has(o)) { loops.add(o); }
+    if (!running) { running = true; last = 0; requestAnimationFrame(frame); }
+  }
+  function deactivate(o) { loops.delete(o); }
+
+
+  /* ---------- 数值补间（不依赖 CSS transition，reduced 时直接落位） ---------- */
+  function tween(dur, fn, ease, done) {
+    if (REDUCE) { fn(1); if (done) done(); return; }
+    ease = ease || eOut;
+    var t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min((ts - t0) / dur, 1);
+      fn(ease(k));
+      if (k < 1) requestAnimationFrame(step);
+      else if (done) done();
+    }
+    requestAnimationFrame(step);
+  }
+  function delay(ms, fn) {
+    if (REDUCE) { fn(); return; }
+    setTimeout(fn, ms);
+  }
+
+  /* ---------- 数字滚动 ---------- */
+  function countUp(node, to, dur, fmtFn) {
+    if (REDUCE) { node.textContent = fmtFn(to); return; }
+    var t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      node.textContent = fmtFn(to * eOut(p));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* =======================================================================
+     1. 词云（Canvas，带入场 + 呼吸 + 主动高亮）
+     ===================================================================== */
+  function vizCloud(box, which) {
+    var wrap = document.createElement('div');
+    wrap.className = 'cloud-wrap';
+    var cv = document.createElement('canvas');
+    cv.className = 'cloud-canvas';
+    wrap.appendChild(cv);
+    var tip = document.createElement('div');
+    tip.className = 'cloud-tip';
+    wrap.appendChild(tip);
+    box.appendChild(wrap);
+
+    var WORDS = D.wc;               // [[词, 权 0..1]]
+    var list = [], dpr = 1, W = 0, H = 0, placed = false;
+    var hoverIdx = -1, spotIdx = -1, spotUntil = 0;
+
+    function layout() {
+      var r = wrap.getBoundingClientRect();
+      if (!r.width) return false;
+      W = Math.round(r.width); H = Math.round(r.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * dpr; cv.height = H * dpr;
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      var ctx = cv.getContext('2d');
+
+      var base = Math.min(W / 900, H / 560, 1.35);
+      var maxF = 95 * base * (which === 'circle' ? 1.06 : 1.0);
+      var minF = 10.5;
+
+      // 逐个测量：按真实词频的对数映射字号，头部词自然突出
+      var RAWV = WORDS.map(function (w) { return (D.wcRaw[WORDS.indexOf(w)] || [w, 0])[1]; });
+      var maxRaw = Math.max.apply(null, RAWV), minRaw = Math.min.apply(null, RAWV);
+      var L0 = Math.log(minRaw), L1 = Math.log(maxRaw);
+      var items = WORDS.map(function (w, i) {
+        var lr = Math.log(RAWV[i] || 1);
+        var t = (lr - L0) / (L1 - L0);            // 0..1，对数刻度
+        var size = minF * Math.pow(maxF / minF, Math.pow(t, 1.35));
+        return { w: w[0], t: t, size: size, i: i };
+      });
+      for (var k = 0; k < items.length; k++) {
+        ctx.font = '600 ' + items[k].size + 'px "Microsoft YaHei", "PingFang SC", sans-serif';
+        var m = ctx.measureText(items[k].w);
+        items[k].bw = m.width + items[k].size * 0.2;
+        items[k].bh = items[k].size * 1.2;
+      }
+      // 碰撞网格
+      var CELL = 8;
+      var gw = Math.ceil(W / CELL) + 1, gh = Math.ceil(H / CELL) + 1;
+      var grid = new Array(gw * gh);
+      function mark(x0, y0, x1, y1, idx) {
+        var gx0 = Math.max(0, Math.floor(x0 / CELL)), gx1 = Math.min(gw - 1, Math.floor(x1 / CELL));
+        var gy0 = Math.max(0, Math.floor(y0 / CELL)), gy1 = Math.min(gh - 1, Math.floor(y1 / CELL));
+        for (var gy = gy0; gy <= gy1; gy++) for (var gx = gx0; gx <= gx1; gx++) {
+          var q = gy * gw + gx; if (!grid[q]) grid[q] = []; grid[q].push(idx);
+        }
+      }
+      function hits(x0, y0, x1, y1) {
+        var gx0 = Math.max(0, Math.floor(x0 / CELL)), gx1 = Math.min(gw - 1, Math.floor(x1 / CELL));
+        var gy0 = Math.max(0, Math.floor(y0 / CELL)), gy1 = Math.min(gh - 1, Math.floor(y1 / CELL));
+        for (var gy = gy0; gy <= gy1; gy++) for (var gx = gx0; gx <= gx1; gx++)
+          if (grid[gy * gw + gx]) return true;
+        return false;
+      }
+
+      var cx = W / 2, cy = H / 2;
+      var placedList = [];
+      // 按字号从大到小放置（大词占据中心，与小词无碰撞）
+      items.sort(function (a, b) { return b.size - a.size; });
+      var RMAX = Math.max(W, H) * 0.78;
+      for (var n = 0; n < items.length; n++) {
+        var it = items[n], ok = false;
+        var tries = 0;
+        for (var s2 = 0; s2 < 26000; s2++) {
+          var th = s2 * 0.26 + n * 1.9 + (n % 5) * 0.55;
+          var rad = 2.35 * Math.sqrt(s2);
+          var x = cx + rad * Math.cos(th) * (which === 'circle' ? 1 : 1.42);
+          var y = cy + rad * Math.sin(th) * (which === 'circle' ? 1 : 0.92);
+          var hw = it.bw / 2, hh = it.bh / 2;
+          if (rad > RMAX) break;
+          if (x - hw < 4 || x + hw > W - 4 || y - hh < 4 || y + hh > H - 4) continue;
+          if (which === 'circle') {
+            var dx = (x - cx) / (W / 2 - 5), dy = (y - cy) / (H / 2 - 5);
+            if (dx * dx + dy * dy > 0.90) continue;
+          }
+          if (hits(x - hw, y - hh, x + hw, y + hh)) continue;
+          it.x = x; it.y = y; it.hw = hw; it.hh = hh;
+          mark(x - hw, y - hh, x + hw, y + hh, n);
+          placedList.push(it); ok = true; break;
+        }
+        if (!ok) it.dropped = true;
+      }
+      list = placedList;
+      placed = true;
+      return true;
+    }
+
+    var t0 = 0, visible = false;
+    function draw(ts) {
+      if (!placed) return;
+      if (!t0) t0 = ts;
+      var el2 = ts - t0;
+      var ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // 缓慢呼吸
+      var breath = REDUCE ? 1 : 1 + 0.004 * Math.sin(ts / 2600);
+      ctx.translate(W / 2, H / 2); ctx.scale(breath, breath); ctx.translate(-W / 2, -H / 2);
+
+      // 随机“点亮”一个词，让画面一直有东西在动
+      if (!REDUCE && ts > spotUntil) {
+        var cand = list.filter(function (o) { return o.size > 16; });
+        spotIdx = cand.length ? cand[Math.floor(Math.random() * cand.length)].i : -1;
+        spotUntil = ts + 1900 + Math.random() * 1600;
+      }
+
+      for (var i = 0; i < list.length; i++) {
+        var o = list[i];
+        var delay = i * 5.2;
+        var p = (el2 - delay) / 460;
+        if (p <= 0) continue;
+        p = Math.min(p, 1);
+        var e = easeOutBack(p);
+        var alpha = Math.min(1, p * 1.7);
+        var hot = (o.i === spotIdx) || (o.i === hoverIdx);
+        var glow = 0;
+        if (o.i === spotIdx && !REDUCE) {
+          var g = (ts - (spotUntil - 3500)) / 3500;
+          glow = Math.max(0, Math.sin(Math.min(Math.max(g, 0), 1) * Math.PI));
+        }
+        var col = hot ? RED : (o.t > 0.72 ? INK : o.t > 0.42 ? INK2 : INK3);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(o.x, o.y);
+        ctx.scale(0.62 + 0.38 * e, 0.62 + 0.38 * e);
+        if (glow > 0.02) {
+          ctx.shadowColor = 'rgba(140,47,34,' + (0.55 * glow) + ')';
+          ctx.shadowBlur = 18 * glow;
+          col = RED;
+        }
+        if (o.i === hoverIdx) { ctx.shadowColor = 'rgba(140,47,34,.35)'; ctx.shadowBlur = 12; }
+        ctx.fillStyle = col;
+        ctx.font = '600 ' + o.size + 'px "Microsoft YaHei", "PingFang SC", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(o.w, 0, 0);
+        ctx.restore();
+      }
+      // 悬停提示
+      if (hoverIdx >= 0 && list[hoverIdx]) {
+        var o2 = list[hoverIdx];
+        var raw = (D.wcRaw[o2.i] || [o2.w, 0])[1];
+        tip.innerHTML = '<b>' + o2.w + '</b><span>' + comma(raw) + ' 次</span>';
+        tip.style.left = (o2.x / W * 100) + '%';
+        tip.style.top = ((o2.y - o2.hh) / H * 100) + '%';
+        tip.classList.add('on');
+      } else tip.classList.remove('on');
+    }
+
+    function hitTest(mx, my) {
+      for (var i = 0; i < list.length; i++) {
+        var o = list[i];
+        if (Math.abs(mx - o.x) <= o.hw && Math.abs(my - o.y) <= o.hh) return o.i;
+      }
+      return -1;
+    }
+    cv.addEventListener('mousemove', function (ev) {
+      var r = cv.getBoundingClientRect();
+      hoverIdx = hitTest(ev.clientX - r.left, ev.clientY - r.top);
+      cv.style.cursor = hoverIdx >= 0 ? 'pointer' : 'default';
+    });
+    cv.addEventListener('mouseleave', function () { hoverIdx = -1; });
+
+    var ro, rt;
+    function relayout() { clearTimeout(rt); rt = setTimeout(function () { placed = false; if (layout()) { placed = true; } }, 160); }
+    if (window.ResizeObserver) { ro = new ResizeObserver(relayout); ro.observe(wrap); }
+
+    return {
+      start: function () { if (layout()) { placed = true; if (REDUCE) { draw(performance.now()); } } },
+      loop: draw,
+      onEnter: function () { visible = true; },
+      onLeave: function () { visible = false; }
+    };
+  }
+
+  /* =======================================================================
+     2. 卷结构（对数横条）
+     ===================================================================== */
+  function vizVolume(box) {
+    var BW = Math.max(320, Math.round(box.getBoundingClientRect().width || 860));
+    var NARROW = BW < 620;
+    var W = BW;
+    var rows = D.vol;
+    var tot = rows.reduce(function (a, r) { return a + r[1]; }, 0);
+    var xmax = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
+    function sx(v) { return M.l + v / xmax * (W - M.l - M.r); }
+
+    // 主区：占比 >= 0.2% 的卷；其余进入“放大镜”区
+    var MAIN = rows.filter(function (r) { return r[1] / tot >= 0.002; });
+    var TINY = rows.filter(function (r) { return r[1] / tot < 0.002; });
+    var ROWH = NARROW ? 30 : 26;
+    var MTOP = 22, MTINY = 30;
+    var ROWN = NARROW ? 23 : 21;
+    var H = MTOP + MAIN.length * ROWH + MTINY + TINY.length * ROWN + 62;
+    var M = { l: NARROW ? 124 : 172, r: NARROW ? 66 : 118, t: MTOP, b: 44 };
+
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'viz-svg', role: 'img' });
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', '各卷字数分布');
+
+    function shortName(n) {
+      return n.replace(' · ', '·').replace('（无名者纪年）', '').replace('（逐日）', '')
+              .replace('（旧案卷宗）', '').replace('（兵器、旧物、方药）', '')
+              .replace('（往来书信）', '').replace('（所遇之人，一人一档）', '')
+              .replace('（招式拆解）', '').replace('（手稿、祭文、自序、题记）', '')
+              .replace('（村人、故吏、行旅之口述）', '').replace('（江湖诸说及其考）', '');
+    }
+
+    var gs = [];
+    MAIN.forEach(function (r, i) {
+      var y = M.t + i * ROWH;
+      var h = NARROW ? 15 : 17;
+      var big = r[1] / tot > 0.05;
+      var g = el('g'); g.style.opacity = 0;
+      var bw = Math.max(sx(r[1]) - M.l, 2);
+      var bar = el('rect', { x: M.l, y: y, height: h, rx: 1.5, width: bw,
+        fill: big ? RED : GOLD });
+      bar.dataset.w = bw;
+      g.appendChild(bar);
+      g.appendChild(txt(M.l - 9, y + h / 2 + 4, NARROW ? shortName(r[0]) : r[0],
+        { anchor: 'end', size: NARROW ? 9.6 : 11.2, kai: true, fill: INK2 }));
+      var label = NARROW ? fmt(r[1]) : fmt(r[1]) + ' 字 · ' + (100 * r[1] / tot).toFixed(2) + '%';
+      var FS2 = NARROW ? 8.8 : 10;
+      // 用真实测量而不是字符数估算
+      var measure = el('text', { 'font-size': FS2, 'font-family': 'Microsoft YaHei, PingFang SC, sans-serif' });
+      measure.textContent = label;
+      svg.appendChild(measure);
+      var need;
+      try { need = measure.getComputedTextLength() + 10; } catch (e) { need = label.length * FS2 + 10; }
+      svg.removeChild(measure);
+      var finalW = +bar.dataset.w || bw;
+      var room = (W - M.r) - (M.l + finalW);
+      var v;
+      if (room > need) {
+        v = txt(M.l + bw + 7, y + h / 2 + 4, label, { size: FS2, fill: INK3 });
+      } else if (finalW > need + 16) {
+        v = txt(M.l + finalW - 8, y + h / 2 + 4, label, { anchor: 'end', size: FS2, fill: '#f7f2e8' });
+      } else {
+        v = txt(M.l + 8, y + h / 2 + 4, label, { size: FS2, fill: '#f7f2e8' });
+      }
+      v.style.opacity = 0;
+      g.appendChild(v);
+      svg.appendChild(g);
+      gs.push({ g: g, bar: bar, v: v });
+    });
+
+    // 放大镜区
+    var ty = M.t + MAIN.length * ROWH + 16;
+    var sep = el('line', { x1: M.l - 4, y1: ty - 8, x2: W - M.r, y2: ty - 8,
+      stroke: LINE, 'stroke-dasharray': '3 4' });
+    svg.appendChild(sep);
+    var maxTiny = Math.max.apply(null, TINY.map(function (r) { return r[1]; }));
+    svg.appendChild(txt(M.l, ty + 6, '其余各卷（相对比例放大，条长仅表示彼此大小）',
+      { size: NARROW ? 8.6 : 9.4, fill: '#9a8b74' }));
+    var tg = [];
+    TINY.forEach(function (r, i) {
+      var y = ty + 16 + i * ROWN;
+      var h = 9;
+      var bw = Math.max(r[1] / maxTiny * (W - M.l - M.r) * 0.62, 3);
+      var bar = el('rect', { x: M.l, y: y, height: h, width: bw, rx: 1, fill: '#b5aa96' });
+      bar.dataset.w = bw; bar.setAttribute('width', 0);
+      svg.appendChild(bar);
+      svg.appendChild(txt(M.l - 9, y + h / 2 + 3.4, NARROW ? shortName(r[0]) : r[0],
+        { anchor: 'end', size: NARROW ? 9 : 10, kai: true, fill: INK3 }));
+      var v = txt(M.l + bw + 6, y + h / 2 + 3.4,
+        fmt(r[1]) + ' 字 · ' + (100 * r[1] / tot).toFixed(3) + '%',
+        { size: NARROW ? 8.4 : 9, fill: INK3 });
+      v.style.opacity = 0;
+      svg.appendChild(v);
+      tg.push({ bar: bar, v: v });
+    });
+
+    // 轴
+    var ay = H - M.b + 8;
+    svg.appendChild(el('line', { x1: M.l, y1: ay, x2: W - M.r, y2: ay, stroke: LINE }));
+    var TICKS = NARROW ? [[0, '0'], [0.5, '50%'], [1, '100%']] : [[0, '0'], [0.25, '25%'], [0.5, '50%'], [0.75, '75%'], [1, '100%']];
+    TICKS.forEach(function (tk) {
+      var x = M.l + tk[0] * (W - M.l - M.r);
+      svg.appendChild(el('line', { x1: x, y1: ay, x2: x, y2: ay + 4, stroke: LINE }));
+      svg.appendChild(txt(x, ay + 16, tk[1], { anchor: 'middle', size: 9 }));
+    });
+    svg.appendChild(txt((M.l + W - M.r) / 2, H - 6, '占全书 3,123.5 万字的比例（主区为线性刻度）',
+      { anchor: 'middle', size: 9, fill: INK3 }));
+
+    box.appendChild(svg);
+    var played = false;
+    return {
+      start: function () {
+        if (played) return; played = true;
+        gs.forEach(function (o, i) {
+          var target = o.bar.dataset.w;
+          delay(i * 65, function () {
+            o.g.style.opacity = 1;
+            o.bar.setAttribute('width', 0);
+            tween(880, function (k) { o.bar.setAttribute('width', target * k); }, eInOut);
+            delay(420, function () { o.v.style.opacity = 1; });
+          });
+        });
+        delay(gs.length * 65 + 120, function () {
+          tg.forEach(function (o, i) {
+            delay(i * 45, function () {
+              var target = o.bar.dataset.w;
+              tween(420, function (k) { o.bar.setAttribute('width', target * k); }, eOut);
+              delay(220, function () { o.v.style.opacity = 1; });
+            });
+          });
+        });
+      }
+    };
+  }
+
+  /* =======================================================================
+     3. 地点动线（堆叠柱）
+     ===================================================================== */
+  function vizFlow(box) {
+
+    var BW = Math.max(320, Math.round(box.getBoundingClientRect().width || 860));
+    var NARROW = BW < 620;
+    var W = BW, H = NARROW ? 400 : 348, M = { l: 42, r: 18, t: NARROW ? 62 : 30, b: 48 };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'viz-svg', role: 'img' });
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', '卷三各年地点构成，按人生阶段成块切换');
+    var G = D.flow.groups, rows = D.flow.rows;
+    var COL = { '渡口': '#3f5a6b', '州城': '#9a6a52', '天枢阁': '#a9762e', '缇骑司': RED, '雁门': '#5a6b5f', '孤城': '#6b7a86', '行路': '#b9a98b' };
+    var iw = (W - M.l - M.r) / rows.length;
+    var PH = H - M.t - M.b;
+
+    // 网格
+    for (var g = 0; g <= 4; g++) {
+      var y = M.t + PH * g / 4;
+      svg.appendChild(el('line', { x1: M.l, y1: y, x2: W - M.r, y2: y, stroke: LINE, 'stroke-dasharray': g === 4 ? '0' : '2 4' }));
+    }
+    svg.appendChild(txt(M.l - 6, M.t + 4, '100%', { anchor: 'end', size: 9 }));
+    svg.appendChild(txt(M.l - 6, M.t + PH + 4, '0', { anchor: 'end', size: 9 }));
+
+    var cols = [];
+    rows.forEach(function (r, i) {
+      var x = M.l + i * iw + iw * 0.13, w = iw * 0.74;
+      var acc = 0;
+      var grp = el('g');
+      var segs = [];
+      for (var k = 0; k < G.length; k++) {
+        var v = r[k + 1];
+        if (v <= 0) continue;
+        var h = PH * v / 100;
+        var rect = el('rect', {
+          x: x, y: M.t + PH - acc - h, width: w, height: Math.max(h, 0.6),
+          fill: COL[G[k]]
+        });
+        rect.dataset.h = h; rect.dataset.y = M.t + PH - acc - h;
+        rect.setAttribute('height', h);
+        rect.setAttribute('y', M.t + PH - acc - h);
+        rect.style.transition = 'height .75s cubic-bezier(.22,.61,.36,1) ' + (i * 26) + 'ms, y .75s cubic-bezier(.22,.61,.36,1) ' + (i * 26) + 'ms';
+        grp.appendChild(rect);
+        segs.push(rect);
+        acc += h;
+      }
+      grp.style.opacity = 0;
+      grp.style.transition = 'opacity .4s ease ' + (i * 26) + 'ms';
+      cols.push(grp);
+      svg.appendChild(grp);
+      var lastLab = rows.length - 1;
+      var showLab = (i % 3 === 0) && (lastLab - i > 2);
+      if (i === lastLab) showLab = true;
+      if (showLab) {
+        svg.appendChild(txt(x + w / 2, H - M.b + 16, r[0],
+          { anchor: i === lastLab ? 'end' : 'middle', size: 9.5 }));
+      }
+      grp._segs = segs;
+      grp._x = x; grp._w = w;
+    });
+    svg.appendChild(txt(W / 2, H - 6, '永嘉年号（十四 → 三十九，四岁 → 二十九岁）', { anchor: 'middle', size: 9.5, fill: INK3 }));
+
+    // 图例（窄屏分两行）
+    var lg = el('g');
+    var lx = M.l, lrow = 0;
+    var PERROW = NARROW ? 4 : 7;
+    G.forEach(function (name, gi) {
+      if (gi === PERROW) { lx = M.l; lrow = 1; }
+      var ly = M.t - 18 + lrow * 15;
+      lg.appendChild(el('rect', { x: lx, y: ly, width: 9, height: 9, rx: 1, fill: COL[name] }));
+      lg.appendChild(txt(lx + 12, ly + 8, name, { size: NARROW ? 8.8 : 9.5, fill: INK2 }));
+      lx += 12 + name.length * (NARROW ? 10.2 : 11);
+    });
+
+    svg.appendChild(lg);
+
+    // 悬停高亮
+    var tip = document.createElement('div');
+    tip.className = 'cloud-tip';
+    box.appendChild(tip);
+    cols.forEach(function (grp, i) {
+      var hit = el('rect', { x: grp._x - 2, y: M.t, width: grp._w + 4, height: PH, fill: 'transparent' });
+      hit.style.cursor = 'crosshair';
+      hit.addEventListener('mouseenter', function () {
+        cols.forEach(function (o, j) { o.style.opacity = j === i ? 1 : 0.32; });
+        var r = rows[i];
+        var parts = G.map(function (n, k) { return r[k + 1] > 0 ? n + ' ' + r[k + 1] + '%' : null; }).filter(Boolean);
+        tip.innerHTML = '<b>永嘉' + r[0] + '年</b><span>' + parts.join(' · ') + '</span>';
+        tip.style.left = ((grp._x + grp._w / 2) / W * 100) + '%';
+        tip.style.top = ((M.t + 10) / H * 100) + '%';
+        tip.classList.add('on');
+      });
+      hit.addEventListener('mouseleave', function () {
+        cols.forEach(function (o) { o.style.opacity = 1; });
+        tip.classList.remove('on');
+      });
+      svg.appendChild(hit);
+    });
+    box.appendChild(svg);
+
+    return {
+      start: function () {
+        cols.forEach(function (grp, i) {
+          delay(i * 26, function () {
+            grp.style.opacity = 1;
+            grp._segs.forEach(function (rc) {
+              var hTarget = +rc.dataset.h;
+              var y0 = M.t + PH;
+              tween(720, function (k) {
+                var h = hTarget * k;
+                rc.setAttribute('height', h);
+                rc.setAttribute('y', y0 - h);
+              }, eInOut);
+            });
+          });
+        });
+      }
+    };
+  }
+
+  /* =======================================================================
+     4. 天气 × 月份（热力网格）
+     ===================================================================== */
+  function vizWeather(box) {
+
+    var BW = Math.max(320, Math.round(box.getBoundingClientRect().width || 860));
+    var NARROW = BW < 620;
+    var W = BW, H = NARROW ? 520 : 400;
+    var M = { l: NARROW ? 78 : 108, r: NARROW ? 18 : 96, t: 26, b: 80 };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'viz-svg', role: 'img' });
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', '32 种天气在 12 个月的分布，每个天气只绑定 3 个月');
+    var names = Object.keys(D.wx);
+    // 按首次出现月份排序，让图像呈现对角线结构
+    names.sort(function (a, b) { return D.wx[a][0][0] - D.wx[b][0][0] || D.wx[a][0][1] - D.wx[b][0][1]; });
+    var rows = names.length;
+    var cw = (W - M.l - M.r) / 12, ch = (H - M.t - M.b) / rows;
+
+    function color(v) {
+      // 0 → 纸色；33 → 深赭
+      var t = Math.min(v / 40, 1);
+      var r = Math.round(245 - 105 * t), g = Math.round(240 - 140 * t), b = Math.round(230 - 190 * t);
+      return 'rgb(' + r + ',' + g + ',' + b + ')';
+    }
+    for (var m = 0; m < 12; m++) {
+      svg.appendChild(txt(M.l + m * cw + cw / 2, M.t - 8, NARROW ? String(m + 1) : (m + 1) + '月', { anchor: 'middle', size: NARROW ? 8.6 : 9.5 }));
+    }
+    var cells = [];
+    names.forEach(function (nm, i) {
+      var y = M.t + i * ch;
+      if (i % 2 === 0) svg.appendChild(txt(M.l - 8, y + ch / 2 + 3.5, nm, { anchor: 'end', size: 9, fill: INK2 }));
+      for (var m = 0; m < 12; m++) {
+        var v = 0;
+        D.wx[nm].forEach(function (p) { if (p[0] === m + 1) v = p[1]; });
+        var rc = el('rect', {
+          x: M.l + m * cw + .7, y: y + .7, width: cw - 1.4, height: Math.max(ch - 1.4, 1),
+          fill: v > 0 ? color(v) : 'rgba(214,202,179,.18)', rx: 1
+        });
+        if (v > 0) {
+          rc.dataset.v = v; rc.dataset.nm = nm; rc.dataset.m = m + 1; rc.dataset.i = (i + m * 0.6);
+          rc.style.opacity = 0;
+          rc.style.transition = 'opacity .55s ease ' + ((i + m * 0.6) * 9) + 'ms';
+        }
+        svg.appendChild(rc);
+        cells.push(rc);
+      }
+    });
+    // 色标：窄屏贴在左下，宽屏贴在右下
+    var BARW = NARROW ? 76 : Math.min(112, W * 0.24);
+    var lx = NARROW ? M.l : (W - M.r - BARW);
+    var ly = H - 34;
+    for (var s = 0; s < 28; s++) {
+      svg.appendChild(el('rect', { x: lx + s * BARW / 28, y: ly, width: BARW / 28 + .4, height: 8, fill: color(s / 27 * 40) }));
+    }
+    svg.appendChild(txt(lx - 5, ly + 7.5, '0', { anchor: 'end', size: 8.5, fill: INK3 }));
+    svg.appendChild(txt(lx + BARW + 5, ly + 7.5, '40%', { size: 8.5, fill: INK3 }));
+    svg.appendChild(txt(M.l, H - 8,
+      NARROW ? '色深＝该天气在此月的占比（均匀＝8.3%）' : '色深＝该天气在此月的占比（均匀分布应为 8.3%）',
+      { size: 9, fill: INK3 }));
+
+    var tip = document.createElement('div');
+    tip.className = 'cloud-tip';
+    box.appendChild(tip);
+    svg.addEventListener('mouseover', function (ev) {
+      var t = ev.target;
+      if (t.tagName !== 'rect' || !t.dataset.v) { tip.classList.remove('on'); return; }
+      tip.innerHTML = '<b>' + t.dataset.nm + '</b><span>' + t.dataset.m + ' 月 · ' + t.dataset.v + '%</span>';
+      tip.style.left = ((+t.getAttribute('x') + cw / 2) / W * 100) + '%';
+      tip.style.top = ((+t.getAttribute('y')) / H * 100) + '%';
+      tip.classList.add('on');
+    });
+    svg.addEventListener('mouseleave', function () { tip.classList.remove('on'); });
+    box.appendChild(svg);
+
+    return {
+      start: function () {
+        cells.forEach(function (c) {
+          if (!c.dataset.v) return;
+          var d = (+c.dataset.i || 0) * 4;
+          delay(d, function () { c.style.opacity = 1; });
+        });
+      }
+    };
+  }
+
+  /* =======================================================================
+     5. 新句率折线
+     ===================================================================== */
+  function vizNovelty(box) {
+
+    var BW = Math.max(320, Math.round(box.getBoundingClientRect().width || 860));
+    var NARROW = BW < 620;
+    var W = BW, H = 380, M = { l: 44, r: NARROW ? 34 : 108, t: 22, b: 40 };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'viz-svg', role: 'img' });
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', '各字段新句率随年份衰减');
+    var Y = D.years, N = D.novel;
+    var FIELDS = ['所见', '饮食', '琐记', '行止', '事'];
+    var COL = { '所见': '#3f5a6b', '饮食': GOLD, '琐记': '#7a5a86', '行止': RED, '事': '#5a6b5f' };
+    var n = Y.length;
+    function px(i) { return M.l + i / (n - 1) * (W - M.l - M.r); }
+    function py(v) { return M.t + (1 - v / 100) * (H - M.t - M.b); }
+
+    for (var g = 0; g <= 4; g++) {
+      var y = M.t + (H - M.t - M.b) * g / 4;
+      svg.appendChild(el('line', { x1: M.l, y1: y, x2: W - M.r, y2: y, stroke: LINE, 'stroke-dasharray': g === 4 ? '0' : '2 4' }));
+      svg.appendChild(txt(M.l - 7, y + 3.5, (100 - g * 25) + '%', { anchor: 'end', size: 9 }));
+    }
+    // 前三年高亮带
+    var band = el('rect', {
+      x: px(0), y: M.t, width: px(3) - px(0), height: H - M.t - M.b,
+      fill: 'rgba(140,47,34,.055)'
+    });
+    band.style.opacity = 0;
+    svg.appendChild(band);
+    svg.appendChild(txt(px(3) + 6, M.t + 10, '前三年', { anchor: 'start', size: 9, fill: RED }));
+
+    var STEP = NARROW ? 12 : 6;
+    for (var i = 0; i < n; i += STEP) {
+      svg.appendChild(txt(px(i), H - M.b + 15, Y[i], { anchor: 'middle', size: NARROW ? 8.4 : 9 }));
+    }
+    svg.appendChild(txt(px(n - 1), H - M.b + 15, Y[n - 1], { anchor: 'end', size: NARROW ? 8.4 : 9 }));
+    svg.appendChild(txt(W / 2, H - 2, '永嘉年号（十四 → 八十八）', { anchor: 'middle', size: 9.2 }));
+
+    var paths = [], dots = [];
+    FIELDS.forEach(function (f, fi) {
+      var vals = N[f];
+      var d = '', started = false, pts = [];
+      for (var i = 0; i < n; i++) {
+        var v = vals[i];
+        if (v === null || v === undefined) { started = false; continue; }
+        // 起点与极小值合并：跳过年限太长会失真，这里保持连续
+        var x = px(i), y = py(v);
+        d += (started ? ' L' : ' M') + x.toFixed(1) + ',' + y.toFixed(1);
+        started = true;
+        pts.push([x, y, v, i]);
+      }
+      var p = el('path', {
+        d: d, fill: 'none', stroke: COL[f], 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
+      });
+      p.style.opacity = 0;
+      svg.appendChild(p);
+      var len = p.getTotalLength ? p.getTotalLength() : 2000;
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+      p._len = len; p._pts = pts;
+      paths.push(p);
+      // 末端脉动点
+      var lastP = pts[pts.length - 1];
+      var dot = el('circle', { cx: lastP[0], cy: lastP[1], r: 3.4, fill: COL[f] });
+      dot.style.opacity = 0;
+      svg.appendChild(dot);
+      dots.push(dot);
+      // 右侧标签
+      var lb = txt(W - M.r + 8, lastP[1] + 3.5, f, { size: 10.5, kai: true, fill: COL[f] });
+      lb.style.opacity = 0;
+      svg.appendChild(lb);
+      p._lb = lb;
+    });
+
+    // 十字准线
+    var cross = el('line', { y1: M.t, y2: H - M.b, stroke: INK3, 'stroke-width': .8, 'stroke-dasharray': '3 3' });
+    cross.style.opacity = 0;
+    svg.appendChild(cross);
+    var tip = document.createElement('div');
+    tip.className = 'cloud-tip';
+    box.appendChild(tip);
+    var hit = el('rect', { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b, fill: 'transparent' });
+    hit.style.cursor = 'crosshair';
+    var hoverX = -1;
+    hit.addEventListener('mousemove', function (ev) {
+      var r = svg.getBoundingClientRect();
+      var rx = (ev.clientX - r.left) / r.width * W;
+      var i = Math.round((rx - M.l) / (W - M.l - M.r) * (n - 1));
+      i = Math.max(0, Math.min(n - 1, i));
+      hoverX = px(i);
+      cross.setAttribute('x1', hoverX); cross.setAttribute('x2', hoverX);
+      cross.style.opacity = 1;
+      var parts = FIELDS.map(function (f) {
+        var v = D.novel[f][i];
+        return v == null ? null : '<i style="color:' + COL[f] + '">' + f + '</i> ' + v.toFixed(0) + '%';
+      }).filter(Boolean);
+      tip.innerHTML = '<b>永嘉' + Y[i] + '年</b><span>' + parts.join(' · ') + '</span>';
+      tip.style.left = (hoverX / W * 100) + '%';
+      tip.style.top = (M.t / H * 100) + '%';
+      tip.classList.add('on');
+    });
+    hit.addEventListener('mouseleave', function () {
+      cross.style.opacity = 0; tip.classList.remove('on');
+    });
+    svg.appendChild(hit);
+    box.appendChild(svg);
+
+    var started = false, t0 = 0;
+    return {
+      start: function () {
+        if (started) return; started = true;
+        band.style.transition = 'opacity .8s ease'; band.style.opacity = 1;
+        if (REDUCE) {
+          paths.forEach(function (p) { p.style.opacity = 1; p.style.strokeDashoffset = 0; p._lb.style.opacity = 1; });
+          dots.forEach(function (d) { d.style.opacity = 1; });
+          return;
+        }
+        paths.forEach(function (p, i) {
+          setTimeout(function () {
+            p.style.transition = 'opacity .3s ease'; p.style.opacity = 1;
+            p.style.transition = 'opacity .3s ease, stroke-dashoffset 1.9s cubic-bezier(.25,.6,.3,1)';
+            p.style.strokeDashoffset = 0;
+            setTimeout(function () {
+              p._lb.style.transition = 'opacity .5s ease'; p._lb.style.opacity = 1;
+            }, 1500);
+          }, i * 90);
+        });
+        setTimeout(function () {
+          dots.forEach(function (d) { d.style.transition = 'opacity .4s ease'; d.style.opacity = 1; });
+        }, 2200);
+        t0 = performance.now();
+      },
+      loop: function (ts) {
+        if (REDUCE) return;
+        var k = 1 + 0.55 * Math.sin(ts / 420);
+        dots.forEach(function (d) { d.setAttribute('r', (3.0 + k * 0.9).toFixed(2)); });
+      }
+    };
+  }
+
+  /* =======================================================================
+     6. 人物共现网络
+     ===================================================================== */
+  function vizNetwork(box) {
+    var BW = Math.max(300, Math.round(box.getBoundingClientRect().width || 660));
+    var NARROW = BW < 560;
+    var W = BW, H = BW;
+    var SMALL = BW < 480;
+    var FS = Math.max(6.4, Math.min(11, BW / 62));
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'viz-svg', role: 'img' });
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', '45 个人名的共现网络，近乎完全图');
+    var P = D.pp, C = D.cnt, E = D.pair;
+    var n = P.length;
+    var cx = W / 2, cy = H / 2, R = W * 0.38;
+    var pos = P.map(function (_, i) {
+      var a = -Math.PI / 2 + i / n * Math.PI * 2;
+      var rr = R * (0.94 + 0.06 * Math.sin(i * 2.3));
+      return [cx + rr * Math.cos(a), cy + rr * Math.sin(a) * 0.96];
+    });
+    var mx = Math.max.apply(null, E.map(function (e) { return e[2]; }));
+    var mn = Math.min.apply(null, E.map(function (e) { return e[2]; }));
+
+    var eg = el('g'), ng = el('g');
+    var lines = [];
+    E.forEach(function (e, i) {
+      var a = pos[e[0]], b = pos[e[1]];
+      var t = (e[2] - mn) / (mx - mn);
+      var ln = el('line', {
+        x1: a[0], y1: a[1], x2: b[0], y2: b[1],
+        stroke: RED, 'stroke-width': (0.35 + t * 1.7).toFixed(2),
+        'stroke-opacity': (0.06 + t * 0.24).toFixed(3)
+      });
+      ln.style.opacity = 0;
+      ln.style.transition = 'opacity .7s ease ' + (i * 4) + 'ms';
+      eg.appendChild(ln);
+      lines.push(ln);
+    });
+    var nodes = [];
+    P.forEach(function (nm, i) {
+      var g = el('g');
+      g.style.opacity = 0;
+      g.style.transition = 'opacity .45s ease ' + (i * 26) + 'ms, transform .6s cubic-bezier(.34,1.4,.64,1) ' + (i * 26) + 'ms';
+      g.style.transformOrigin = pos[i][0] + 'px ' + pos[i][1] + 'px';
+      g.style.transform = 'scale(0.2)';
+      var r = (SMALL ? 6.2 : 9) + (C[i] - 2000) / 200 * (SMALL ? 2.4 : 4) + 3;
+      var ci = el('circle', { cx: pos[i][0], cy: pos[i][1], r: r, fill: PAPER, stroke: '#5a6b5f', 'stroke-width': 1.3 });
+      var t = txt(pos[i][0], pos[i][1] + (SMALL ? 2.4 : 3.4), nm,
+        { anchor: 'middle', size: FS, fill: INK });
+      g.appendChild(ci); g.appendChild(t);
+      ng.appendChild(g);
+      nodes.push(g);
+    });
+    svg.appendChild(eg); svg.appendChild(ng);
+
+    // 交互：悬停一人，高亮与之相关的边
+    var adj = P.map(function () { return []; });
+    E.forEach(function (e, i) { adj[e[0]].push(i); adj[e[1]].push(i); });
+    nodes.forEach(function (g, i) {
+      g.style.cursor = 'pointer';
+      g.addEventListener('mouseenter', function () {
+        lines.forEach(function (ln, j) { ln.style.opacity = adj[i].indexOf(j) >= 0 ? 1 : 0.06; });
+        nodes.forEach(function (o, j) { o.style.opacity = (j === i || adj[i].some(function (k) { return E[k][0] === j || E[k][1] === j; })) ? 1 : 0.3; });
+      });
+      g.addEventListener('mouseleave', function () {
+        lines.forEach(function (ln) { ln.style.opacity = 1; });
+        nodes.forEach(function (o) { o.style.opacity = 1; });
+      });
+    });
+    box.appendChild(svg);
+
+    var started = false;
+    return {
+      start: function () {
+        if (started) return; started = true;
+        if (REDUCE) {
+          nodes.forEach(function (g) { g.style.opacity = 1; g.style.transform = 'none'; });
+          lines.forEach(function (l) { l.style.opacity = 1; });
+          return;
+        }
+        setTimeout(function () {
+          nodes.forEach(function (g) { g.style.opacity = 1; g.style.transform = 'scale(1)'; });
+          lines.forEach(function (l) { l.style.opacity = 1; });
+        }, 80);
+      },
+      // 极缓慢的呼吸：整张网轻微起伏，像有东西在里面动
+      loop: function (ts) {
+        if (REDUCE) return;
+        var s = 1 + 0.006 * Math.sin(ts / 3000);
+        ng.style.transformOrigin = (W / 2) + 'px ' + (H / 2) + 'px';
+        ng.style.transform = 'scale(' + s.toFixed(4) + ')';
+        eg.style.transformOrigin = (W / 2) + 'px ' + (H / 2) + 'px';
+        eg.style.transform = 'scale(' + s.toFixed(4) + ')';
+      }
+    };
+  }
+
+  /* =======================================================================
+     7. 字段复用（对数横条）
+     ===================================================================== */
+  function vizReuse(box) {
+
+    var BW = Math.max(320, Math.round(box.getBoundingClientRect().width || 860));
+    var NARROW = BW < 620;
+    var W = BW, H = NARROW ? 680 : 620;
+    var M = { l: NARROW ? 46 : 54, r: NARROW ? 74 : 196, t: NARROW ? 30 : 16, b: 40 };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'viz-svg', role: 'img' });
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', '各字段的平均复用次数，对数刻度');
+    var rows = D.reuse;
+    var iw = W - M.l - M.r;
+    var bh = (H - M.t - M.b) / rows.length;
+    var xmax = 40000;
+    function sx(v) { return M.l + (Math.log10(Math.max(v, 1)) ) / Math.log10(xmax) * iw; }
+
+    for (var p = 0; p <= 4; p++) {
+      var x = M.l + p / 4 * iw;
+      svg.appendChild(el('line', { x1: x, y1: M.t, x2: x, y2: H - M.b, stroke: LINE, 'stroke-dasharray': p === 0 ? '0' : '2 4' }));
+      var lab = NARROW ? ['1', '10', '100', '1000'][p] : ['1', '10', '100', '1000', '10000'][p];
+      if (lab !== undefined) svg.appendChild(txt(x, H - M.b + 15, lab, { anchor: 'middle', size: 9 }));
+    }
+    // 26,910 基准线
+    var bx = sx(26910);
+    var bl = el('line', { x1: bx, y1: M.t, x2: bx, y2: H - M.b, stroke: RED, 'stroke-dasharray': NARROW ? '2 5' : '4 4', 'stroke-width': 1, 'stroke-opacity': .55 });
+    svg.appendChild(bl);
+    if (NARROW) {
+      svg.appendChild(txt(bx + 5, 12, '26,910 天', { anchor: 'start', size: 8.5, fill: RED }));
+    } else {
+      svg.appendChild(txt(bx + 4, H - M.b + 15, '26,910 天', { size: 9, fill: RED }));
+    }
+
+    var gs = [];
+    rows.forEach(function (r, i) {
+      var y = M.t + i * bh + bh * 0.16, h = bh * 0.62;
+      var g = el('g'); g.style.opacity = 0;
+      var hot = r[2] > 100;
+      var bw2 = Math.max(sx(r[2]) - M.l, 1);
+      var bar = el('rect', { x: M.l, y: y, height: h, width: bw2, fill: hot ? RED : (r[2] > 10 ? GOLD : '#5a6b5f'), rx: 1 });
+      bar.dataset.w = bw2;
+      bar.style.transition = 'width .9s cubic-bezier(.22,.61,.36,1) ' + (i * 22) + 'ms';
+      g.appendChild(bar);
+      var rowName = NARROW ? r[0] : '〔' + r[0] + '〕';
+      g.appendChild(txt(M.l - 7, y + h / 2 + 3.6, rowName,
+        { anchor: 'end', size: NARROW ? 9.4 : 10, kai: true, fill: INK2 }));
+      var vlabel = NARROW
+        ? comma(r[2]) + '×'
+        : comma(r[2]) + '×（' + comma(r[1]) + ' 条 / ' + comma(r[3]) + ' 句）';
+      var barEnd = sx(r[2]);
+      var inside = NARROW && (barEnd - M.l) > 52;
+      var v = inside
+        ? txt(barEnd - 6, y + h / 2 + 3.6, vlabel, { anchor: 'end', size: 8.8, fill: '#f7f2e8' })
+        : txt(barEnd + 6, y + h / 2 + 3.6, vlabel, { anchor: 'start', size: NARROW ? 8.8 : 9, fill: INK3 });
+      v.style.opacity = 0;
+      v.style.transition = 'opacity .4s ease ' + (i * 22 + 380) + 'ms';
+      g.appendChild(v);
+      svg.appendChild(g);
+      g._bar = bar; g._v = v;
+      gs.push(g);
+    });
+    box.appendChild(svg);
+    return {
+      start: function () {
+        gs.forEach(function (g, i) {
+          var target = +g._bar.dataset.w, b = g._bar;
+          delay(i * 22, function () {
+            g.style.opacity = 1;
+            tween(850, function (k) { b.setAttribute('width', target * k); }, eInOut);
+            delay(400, function () { g._v.style.opacity = 1; });
+          });
+        });
+      }
+    };
+  }
+
+  /* =======================================================================
+     8. 意象迁移（哑铃图）
+     ===================================================================== */
+  function vizMigration(box) {
+
+    var BW = Math.max(320, Math.round(box.getBoundingClientRect().width || 860));
+    var NARROW = BW < 620;
+    var W = BW, H = NARROW ? 700 : 660, M = { l: NARROW ? 48 : 66, r: NARROW ? 44 : 74, t: 24, b: 48 };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'viz-svg', role: 'img' });
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', '卷三与卷十的意象密度迁移');
+    var rows = D.mig.slice().sort(function (a, b) { return (a[2] - a[1]) - (b[2] - b[1]); });
+    var iw = W - M.l - M.r;
+    var xmax = 19;
+    function sx(v) { return M.l + v / xmax * iw; }
+    var bh = (H - M.t - M.b) / rows.length;
+
+    for (var g = 0; g <= 4; g++) {
+      var x = M.l + g / 4 * iw;
+      svg.appendChild(el('line', { x1: x, y1: M.t - 4, x2: x, y2: H - M.b, stroke: LINE, 'stroke-dasharray': g === 0 ? '0' : '2 4' }));
+      svg.appendChild(txt(x, H - M.b + 15, (g * xmax / 4).toFixed(0), { anchor: 'middle', size: 9 }));
+    }
+    svg.appendChild(txt(W / 2, H - 8, '每万字出现次数　○ 卷三（为吏江湖）　● 卷十（无名荒村）', { anchor: 'middle', size: 9.5 }));
+
+    var gs = [];
+    rows.forEach(function (r, i) {
+      var y = M.t + i * bh + bh / 2;
+      var up = r[2] > r[1];
+      var c = up ? RED : '#3f5a6b';
+      var g = el('g');
+      g.appendChild(txt(M.l - 10, y + 3.6, r[0], { anchor: 'end', size: 10.5, kai: true, fill: INK2 }));
+      var xa = sx(r[1]), xb0 = sx(r[2]);
+      var ln = el('line', {
+        x1: xa.toFixed(1), y1: y, x2: xa.toFixed(1), y2: y,
+        stroke: c, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-opacity': .85
+      });
+      ln.style.opacity = Math.abs(xb0 - xa) < 1.2 ? 0 : 1;
+      g.appendChild(ln);
+      var c1 = el('circle', { cx: sx(r[1]), cy: y, r: 3.4, fill: PAPER, stroke: '#8a7c66', 'stroke-width': 1.3 });
+      var c2 = el('circle', { cx: sx(r[2]), cy: y, r: 4.2, fill: c });
+      c2.style.opacity = 0;
+      g.appendChild(c1); g.appendChild(c2);
+      var d = r[2] - r[1];
+      var v = txt(Math.max(sx(r[1]), sx(r[2])) + 7, y + 3.4,
+        (d > 0 ? '+' : '') + d.toFixed(1) + (NARROW ? '' : '/万字'), { size: 9, fill: c });
+      if (NARROW) v.style.opacity = 0.9;
+      v.style.opacity = 0;
+      g.appendChild(v);
+      svg.appendChild(g);
+      g._ln = ln; g._c2 = c2; g._v = v; g._x1 = sx(r[1]); g._x2 = sx(r[2]); g._y = y; g._d = d;
+      gs.push(g);
+    });
+    // 四角注释
+    svg.appendChild(txt(M.l + 4, M.t + 2, '← 卷十更密', { size: 9.5, fill: RED }));
+    svg.appendChild(txt(W - M.r - 4, M.t + 2, '卷三更密 →', { anchor: 'end', size: 9.5, fill: '#3f5a6b' }));
+
+    box.appendChild(svg);
+    var started = false;
+    return {
+      start: function () {
+        if (started) return; started = true;
+        gs.forEach(function (g, i) {
+          delay(i * 34, function () {
+            var x1 = g._x1, x2 = g._x2;
+            tween(760, function (k) {
+              g._ln.setAttribute('x2', (x1 + (x2 - x1) * k).toFixed(1));
+            }, eInOut);
+            delay(520, function () { g._c2.style.opacity = 1; });
+            delay(640, function () { g._v.style.opacity = 1; });
+          });
+        });
+      }
+    };
+  }
+
+  /* =======================================================================
+     装配
+     ===================================================================== */
+  var REG = {
+    wc: function (b) { return vizCloud(b, 'rect'); },
+    wcc: function (b) { return vizCloud(b, 'circle'); },
+    vol: vizVolume,
+    flow: vizFlow,
+    wx: vizWeather,
+    novel: vizNovelty,
+    net: vizNetwork,
+    reuse: vizReuse,
+    mig: vizMigration
+  };
+
+  function boot() {
+    var boxes = [].slice.call(document.querySelectorAll('[data-viz]'));
+    boxes.forEach(function (box) {
+      var kind = box.dataset.viz;
+      if (!REG[kind]) return;
+      var inst;
+      try { inst = REG[kind](box); } catch (e) { console.warn('viz failed', kind, e); return; }
+      if (!inst) return;
+      box.classList.add('viz-in');
+      var played = false;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) {
+            if (!played) { played = true; inst.start && inst.start(); }
+            if (inst.loop) activate({ fn: inst.loop, box: box });
+            box.classList.add('viz-in');
+          } else {
+            if (inst.loop) deactivate({ fn: inst.loop, box: box });
+          }
+        });
+      }, { threshold: 0.15 });
+      io.observe(box);
+      // 已在视口内的，立即启动一次
+      var r = box.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        if (!played) { played = true; inst.start && inst.start(); }
+        if (inst.loop) activate({ fn: inst.loop, box: box });
+        box.classList.add('viz-in');
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+<script>
+/* 页面级微交互：数字滚动、阅读进度、章节浮现、悬停提示。 */
+(function () {
+  'use strict';
+  var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 阅读进度 ---------- */
+  var prog = document.createElement('div');
+  prog.className = 'prog';
+  document.body.appendChild(prog);
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (h > 0 ? (window.scrollY / h * 100) : 0) + '%';
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- 数字滚动：封面与统计卡 ---------- */
+  function comma(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function parseNum(s) {
+    var m = String(s).replace(/\s+/g, '').match(/^([<>≤≥＜＞]?)([\d,]+(?:\.\d+)?)(.*)$/);
+    if (!m) return null;
+    return {
+      pre: m[1] || '',
+      v: parseFloat(m[2].replace(/,/g, '')),
+      suf: (m[3] || '').replace(/\+/g, ' + '),
+      dec: (m[2].split('.')[1] || '').length
+    };
+  }
+  /* 找到 <b> 里的第一个文本节点（保持 <span> 单位不动） */
+  function textNodeOf(node) {
+    for (var i = 0; i < node.childNodes.length; i++) {
+      var n = node.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue.trim()) return n;
+    }
+    return null;
+  }
+  function animateNumber(node) {
+    if (node.dataset.rolled) return;
+    var tn = textNodeOf(node);
+    var raw = tn ? tn.nodeValue.trim() : '';
+    var p = parseNum(raw);
+    if (!p) { node.dataset.rolled = 1; return; }
+    node.dataset.rolled = 1;
+    if (REDUCE) return;
+    var fmt = function (v) {
+      return p.pre + (p.dec ? v.toFixed(Math.min(p.dec, 2)) : comma(Math.round(v))) + p.suf;
+    };
+    var t0 = null, DUR = 1150, from = 0;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min((ts - t0) / DUR, 1);
+      var e = 1 - Math.pow(1 - k, 3);
+      var v = from + (p.v - from) * e;
+      if (tn) tn.nodeValue = fmt(v);
+      if (k < 1) requestAnimationFrame(step);
+      else if (tn) tn.nodeValue = fmt(p.v);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- 进入视口触发 ---------- */
+  function bootReveal() {
+    var items = [].slice.call(document.querySelectorAll('.stats div, .meta div, section'));
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (e) { e.classList.add('on'); });
+      [].forEach.call(document.querySelectorAll('.stats b, .meta b'), animateNumber);
+      return;
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var t = en.target;
+        t.classList.add('on');
+        if (t.matches('.stats div, .meta div')) {
+          t.classList.add('lit');
+          setTimeout(function () { t.classList.remove('lit'); }, 900);
+          var b = t.querySelector('b');
+          if (b) animateNumber(b);
+        }
+        if (t.matches('section')) {
+          [].forEach.call(t.querySelectorAll('.stats b'), animateNumber);
+        }
+        io.unobserve(t);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- 图注小提示：可交互 ---------- */
+  function bootHints() {
+    [].forEach.call(document.querySelectorAll('.viz'), function (box) {
+      var fig = box.closest('figure');
+      if (!fig || fig.querySelector('.viz-hint')) return;
+      var h = document.createElement('div');
+      h.className = 'viz-hint';
+      h.textContent = '数据图表 · 可悬停查看细节';
+      fig.appendChild(h);
+    });
+  }
+
+  function init() {
+    onScroll();
+    bootReveal();
+    bootHints();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
